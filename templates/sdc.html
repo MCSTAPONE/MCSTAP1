@@ -405,19 +405,41 @@
 			    </td>
 
 			    <td>
+
 				  <button
-					type="button"
-					class="btn ${actionClass}"
-					data-sdc-id="${Number(item.sdc_id)}"
-					data-next-status="${escapeHtml(nextStatus)}"
+				    type="button"
+				    class="btn btn-primary edit-sdc-btn"
+				    data-sdc-id="${Number(item.sdc_id)}"
 				  >
-					${actionText}
+				    Edit
 				  </button>
+
+				  <button
+				    type="button"
+				    class="btn ${actionClass}"
+				    data-sdc-id="${Number(item.sdc_id)}"
+				    data-next-status="${escapeHtml(nextStatus)}"
+				  >
+				    ${actionText}
+				  </button>
+
 			    </td>
 			`;
 
+			const editButton =
+			    row.querySelector(".edit-sdc-btn");
+
+			editButton.addEventListener(
+			    "click",
+			    () => {
+				  loadSdcForEdit(item);
+			    }
+			);
+
 			const statusButton =
-			    row.querySelector("button");
+			    row.querySelector(
+				  `button[data-next-status]`
+			    );
 
 			statusButton.addEventListener(
 			    "click",
@@ -545,7 +567,59 @@
 
 		  renderSdcTable(filteredItems);
 	    }
+	    
+	    function loadSdcForEdit(item) {
 
+		    document.getElementById(
+			  "sdcName"
+		    ).value = item.sdc_name || "";
+
+		    document.getElementById(
+			  "environment"
+		    ).value = item.environment || "";
+
+		    document.getElementById(
+			  "sapLogonEntry"
+		    ).value = item.sap_logon_entry || "";
+
+		    document.getElementById(
+			  "sapSystemId"
+		    ).value = item.sap_system_id || "";
+
+		    document.getElementById(
+			  "client"
+		    ).value = item.client || "";
+
+		    document.getElementById(
+			  "language"
+		    ).value = item.language || "";
+
+		    document.getElementById(
+			  "description"
+		    ).value = item.description || "";
+
+		    document.getElementById(
+			  "status"
+		    ).value = item.status || "Active";
+
+		    sdcForm.dataset.editSdcId =
+			  item.sdc_id;
+			  
+		    saveButton.disabled = false;
+
+		    saveButton.textContent =
+			  "Update SDC";
+
+		    showMessage(
+			  `Editing SDC '${item.sdc_name}'.`,
+			  "success"
+		    );
+
+		    window.scrollTo({
+			  top: 0,
+			  behavior: "smooth"
+		    });
+	    }
 
 	    async function changeSdcStatus(
 		  sdcId,
@@ -619,7 +693,10 @@
 			clearMessage();
 
 			saveButton.disabled = true;
-			saveButton.textContent = "Saving...";
+			saveButton.textContent =
+			    sdcForm.dataset.editSdcId
+				  ? "Updating..."
+				  : "Saving...";
 
 			const requestBody = {
 			    sdc_name:
@@ -671,23 +748,39 @@
 					.value
 			};
 
-			try {
-			    const response =
-				  await fetch(
-					"/api/sdc",
-					{
-					    method: "POST",
-					    headers: {
-						  "Content-Type":
-							"application/json",
-						  "Accept":
-							"application/json"
-					    },
-					    body: JSON.stringify(
-						  requestBody
-					    )
-					}
-				  );
+		    try {
+			const editSdcId =
+			    sdcForm.dataset.editSdcId;
+
+			const isEditMode =
+			    !!editSdcId;
+
+			const url =
+			    isEditMode
+				  ? `/api/sdc/${editSdcId}`
+				  : "/api/sdc";
+
+			const method =
+			    isEditMode
+				  ? "PUT"
+				  : "POST";
+
+			const response =
+			    await fetch(
+				  url,
+				  {
+					method,
+					headers: {
+					    "Content-Type":
+						  "application/json",
+					    "Accept":
+						  "application/json"
+					},
+					body: JSON.stringify(
+					    requestBody
+					)
+				  }
+			);
 
 			    const data =
 				  await response.json();
@@ -700,11 +793,19 @@
 			    }
 
 			    showMessage(
-				  `SDC '${data.sdc_name}' was created successfully.`,
-				  "success"
+				isEditMode
+				  ? `SDC '${data.sdc_name}' updated successfully.`
+				  : `SDC '${data.sdc_name}' was created successfully.`,
+			    "success"
 			    );
 
 			    sdcForm.reset();
+			    
+			    saveButton.disabled = false;
+			    delete sdcForm.dataset.editSdcId;
+
+			    saveButton.textContent =
+				"Save SDC";
 
 			    document
 				  .getElementById("language")
@@ -728,8 +829,10 @@
 			    );
 			}
 			finally {
-			    saveButton.disabled = false;
-			    saveButton.textContent = "Save SDC";
+			    saveButton.textContent =
+				    sdcForm.dataset.editSdcId
+					  ? "Update SDC"
+					  : "Save SDC";
 			}
 		  }
 	    );

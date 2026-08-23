@@ -87,6 +87,45 @@ class SDCCreateRequest(BaseModel):
         max_length=20
     )
 
+class SDCUpdateRequest(BaseModel):
+
+    sdc_name: str = Field(
+        min_length=1,
+        max_length=100
+    )
+
+    environment: str = Field(
+        min_length=1,
+        max_length=30
+    )
+
+    sap_logon_entry: str = Field(
+        min_length=1,
+        max_length=100
+    )
+
+    sap_system_id: str | None = Field(
+        default=None,
+        max_length=20
+    )
+
+    client: str = Field(
+        min_length=1,
+        max_length=10
+    )
+
+    language: str = Field(
+        default="EN",
+        min_length=1,
+        max_length=10
+    )
+
+    description: str | None = None
+
+    status: str = Field(
+        default="Active",
+        max_length=20
+    )
 
 class SDCStatusRequest(BaseModel):
 
@@ -445,6 +484,192 @@ def create_sdc(
         cur.close()
         conn.close()
 
+@router.put("/{sdc_id}")
+def update_sdc(
+    sdc_id: int,
+    request: SDCUpdateRequest
+):
+
+    sdc_name = request.sdc_name.strip()
+
+    environment = (
+        request.environment
+        .strip()
+        .upper()
+    )
+
+    sap_logon_entry = (
+        request.sap_logon_entry
+        .strip()
+    )
+
+    sap_system_id = (
+        request.sap_system_id.strip().upper()
+        if request.sap_system_id
+        else None
+    )
+
+    client = request.client.strip()
+
+    language = (
+        request.language
+        .strip()
+        .upper()
+    )
+
+    description = (
+        request.description.strip()
+        if request.description
+        else None
+    )
+
+    status = request.status.strip().title()
+
+    if environment not in ALLOWED_ENVIRONMENTS:
+
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Invalid environment. Allowed values: "
+                + ", ".join(
+                    sorted(ALLOWED_ENVIRONMENTS)
+                )
+            )
+        )
+
+    if status not in ALLOWED_STATUSES:
+
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "Invalid status. Allowed values: "
+                "Active or Inactive."
+            )
+        )
+
+    if not client.isdigit():
+
+        raise HTTPException(
+            status_code=400,
+            detail=(
+                "SAP client must contain "
+                "digits only."
+            )
+        )
+
+    conn = get_connection()
+    cur = conn.cursor()
+
+    try:
+
+        cur.execute(
+            """
+            SELECT sdc_id
+            FROM sdc_master
+            WHERE LOWER(sdc_name) = LOWER(%s)
+              AND sdc_id <> %s
+            """,
+            (
+                sdc_name,
+                sdc_id
+            )
+        )
+
+        duplicate = cur.fetchone()
+
+        if duplicate:
+
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    f"SDC '{sdc_name}' "
+                    "already exists."
+                )
+            )
+
+        cur.execute(
+            """
+            UPDATE sdc_master
+            SET
+                sdc_name = %s,
+                environment = %s,
+                sap_logon_entry = %s,
+                sap_system_id = %s,
+                client = %s,
+                language = %s,
+                description = %s,
+                status = %s,
+                updated_at = %s
+            WHERE sdc_id = %s
+            RETURNING
+                sdc_id,
+                sdc_name,
+                environment,
+                sap_logon_entry,
+                sap_system_id,
+                client,
+                language,
+                description,
+                status,
+                created_at,
+                updated_at
+            """,
+            (
+                sdc_name,
+                environment,
+                sap_logon_entry,
+                sap_system_id,
+                client,
+                language,
+                description,
+                status,
+                datetime.now(
+                    timezone.utc
+                ),
+                sdc_id
+            )
+        )
+
+        row = cur.fetchone()
+
+        if not row:
+
+            conn.rollback()
+
+            raise HTTPException(
+                status_code=404,
+                detail=(
+                    f"SDC with ID {sdc_id} "
+                    "was not found."
+                )
+            )
+
+        conn.commit()
+
+        return row_to_sdc(
+            row
+        )
+
+    except HTTPException:
+
+        conn.rollback()
+        raise
+
+    except Exception:
+
+        conn.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail=(
+                "SDC could not be updated."
+            )
+        )
+
+    finally:
+
+        cur.close()
+        conn.close()
 
 @router.put(
     "/{sdc_id}/status"
