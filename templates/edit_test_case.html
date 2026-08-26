@@ -60,35 +60,71 @@
                         </select>
                     </div>
 
-                    <!-- Transaction Code -->
-                    <div class="form-group">
-                        <label>Transaction Code</label>
-                        <input type="text" name="transaction_code" value="{{ row[3] if row and row|length > 3 and row[3] else '' }}" class="form-input">
-                    </div>
 
-                    <!-- Process Step / Description -->
-                    <div class="form-group">
-                        <label>Process Step / Description</label>
-                        <textarea name="process_step" rows="4" class="form-textarea">{{ row[4] if row and row|length > 4 and row[4] else '' }}</textarea>
-                    </div>
+                  <!-- Flow -->
+			<div class="form-group">
+			    <label>Flow</label>
 
-                    <!-- Script Path -->
-                    <div class="form-group">
-                        <label>Automation Script Path</label>
-                        <input type="text" name="script_path" value="{{ row[5] if row and row|length > 5 and row[5] else '' }}" class="form-input">
-                    </div>
+			    <select
+				  name="flow_id"
+				  class="form-select"
+			    >
+				  {% for flow in flows %}
+				  <option
+					value="{{ flow[0] }}"
+					{% if row[3] == flow[0] %}selected{% endif %}
+				  >
+					{{ flow[1] }}
+				  </option>
+				  {% endfor %}
+			    </select>
+			</div>
 
-                    <!-- TDC ID / Selection -->
-                    <div class="form-group">
-                        <label>TDC ID</label>
-                        <input type="text" name="tdc_id" value="{{ row[6] if row and row|length > 6 and row[6] else '' }}" class="form-input">
-                    </div>
+			<!-- Test Data Container -->
+
+			<div class="form-group">
+			    <label>Test Data Container</label>
+
+			    <select
+				  name="tdc_id"
+				  class="form-select"
+			    >
+				  {% for tdc in tdcs %}
+				  <option
+					value="{{ tdc[0] }}"
+					{% if row[5] == tdc[0] %}selected{% endif %}
+				  >
+					{{ tdc[1] }}
+				  </option>
+				  {% endfor %}
+			    </select>
+			</div>
+
+			<!-- System Data Container -->
+
+			<div class="form-group">
+			    <label>System Data Container</label>
+
+			    <select
+				  name="sdc_id"
+				  class="form-select"
+			    >
+				  {% for sdc in sdcs %}
+				  <option
+					value="{{ sdc[0] }}"
+					{% if row[7] == sdc[0] %}selected{% endif %}
+				  >
+					{{ sdc[1] }}
+				  </option>
+				  {% endfor %}
+			    </select>
+			</div>
 
                     <!-- Priority -->
                     <div class="form-group">
                         <label>Priority</label>
                         <select name="priority" class="form-select">
-                            {% set prio = row[7] if row and row|length > 7 else '' %}
+                            {% set prio = row[9] if row and row|length > 9 else '' %}
                             <option value="High" {% if prio == "High" %}selected{% endif %}>High</option>
                             <option value="Medium" {% if prio == "Medium" %}selected{% endif %}>Medium</option>
                             <option value="Low" {% if prio == "Low" %}selected{% endif %}>Low</option>

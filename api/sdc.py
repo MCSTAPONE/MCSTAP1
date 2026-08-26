@@ -525,49 +525,100 @@ def update_sdc(
 
     status = request.status.strip().title()
 
-    if environment not in ALLOWED_ENVIRONMENTS:
-
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                "Invalid environment. Allowed values: "
-                + ", ".join(
-                    sorted(ALLOWED_ENVIRONMENTS)
-                )
-            )
-        )
-
-    if status not in ALLOWED_STATUSES:
-
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                "Invalid status. Allowed values: "
-                "Active or Inactive."
-            )
-        )
-
-    if not client.isdigit():
-
-        raise HTTPException(
-            status_code=400,
-            detail=(
-                "SAP client must contain "
-                "digits only."
-            )
-        )
-
     conn = get_connection()
     cur = conn.cursor()
 
     try:
 
+        #
+        # Step 1
+        # Verify SDC exists and is not Active
+        #
         cur.execute(
             """
-            SELECT sdc_id
+            SELECT
+                status
+            FROM sdc_master
+            WHERE sdc_id = %s
+            """,
+            (
+                sdc_id,
+            )
+        )
+
+        current_row = cur.fetchone()
+
+        if not current_row:
+
+            raise HTTPException(
+                status_code=404,
+                detail=(
+                    f"SDC with ID {sdc_id} "
+                    "was not found."
+                )
+            )
+
+        current_status = current_row[0]
+
+        if current_status == "Active":
+
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "Active SDCs cannot be edited. "
+                    "Deactivate the SDC first."
+                )
+            )
+
+        #
+        # Step 2
+        # Validate incoming values
+        #
+        if environment not in ALLOWED_ENVIRONMENTS:
+
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "Invalid environment. Allowed values: "
+                    + ", ".join(
+                        sorted(
+                            ALLOWED_ENVIRONMENTS
+                        )
+                    )
+                )
+            )
+
+        if status not in ALLOWED_STATUSES:
+
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "Invalid status. Allowed values: "
+                    "Active or Inactive."
+                )
+            )
+
+        if not client.isdigit():
+
+            raise HTTPException(
+                status_code=400,
+                detail=(
+                    "SAP client must contain "
+                    "digits only."
+                )
+            )
+
+        #
+        # Step 3
+        # Check duplicate name
+        #
+        cur.execute(
+            """
+            SELECT
+                sdc_id
             FROM sdc_master
             WHERE LOWER(sdc_name) = LOWER(%s)
-              AND sdc_id <> %s
+            AND sdc_id <> %s
             """,
             (
                 sdc_name,
@@ -587,6 +638,10 @@ def update_sdc(
                 )
             )
 
+        #
+        # Step 4
+        # Update SDC
+        #
         cur.execute(
             """
             UPDATE sdc_master
@@ -757,6 +812,119 @@ def update_sdc_status(
             status_code=500,
             detail=(
                 "SDC status could not be updated."
+            )
+        )
+
+    finally:
+
+        cur.close()
+        conn.close()
+	  
+	  
+@router.delete("/{sdc_id}")
+def delete_sdc(
+    sdc_id: int
+):
+
+    conn = get_connection()
+    cur = conn.cursor()
+
+    try:
+
+        cur.execute(
+            """
+            SELECT
+                sdc_id,
+                sdc_name,
+                status
+            FROM sdc_master
+            WHERE sdc_id = %s
+            """,
+            (
+                sdc_id,
+            )
+        )
+
+        sdc_row = cur.fetchone()
+
+        if not sdc_row:
+
+            raise HTTPException(
+                status_code=404,
+                detail=(
+                    f"SDC with ID {sdc_id} "
+                    "was not found."
+                )
+            )
+
+        sdc_name = sdc_row[1]
+        status = sdc_row[2]
+
+        if status == "Active":
+
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    "Active SDCs cannot be deleted. "
+                    "Deactivate the SDC first."
+                )
+            )
+
+        cur.execute(
+            """
+            SELECT COUNT(*)
+            FROM test_cases
+            WHERE sdc_id = %s
+            """,
+            (
+                sdc_id,
+            )
+        )
+
+        assignment_count = cur.fetchone()[0]
+
+        if assignment_count > 0:
+
+            raise HTTPException(
+                status_code=409,
+                detail=(
+                    f"SDC '{sdc_name}' is assigned "
+                    "to one or more Test Cases "
+                    "and cannot be deleted."
+                )
+            )
+
+        cur.execute(
+            """
+            DELETE FROM sdc_master
+            WHERE sdc_id = %s
+            """,
+            (
+                sdc_id,
+            )
+        )
+
+        conn.commit()
+
+        return {
+            "status": "SUCCESS",
+            "message":
+                f"SDC '{sdc_name}' deleted successfully."
+        }
+
+    except HTTPException:
+
+        conn.rollback()
+        raise
+
+    except Exception:
+
+        conn.rollback()
+
+        raise HTTPException(
+            status_code=500,
+            detail=(
+                "SDC could not be deleted."
             )
         )
 

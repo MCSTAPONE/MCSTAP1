@@ -406,13 +406,23 @@
 
 			    <td>
 
-				  <button
-				    type="button"
-				    class="btn btn-primary edit-sdc-btn"
-				    data-sdc-id="${Number(item.sdc_id)}"
-				  >
-				    Edit
-				  </button>
+				<button
+				  type="button"
+				  class="btn btn-primary edit-sdc-btn"
+				  data-sdc-id="${Number(item.sdc_id)}"
+				  ${isActive ? "disabled" : ""}
+				>
+				  Edit
+				</button>
+
+				<button
+				  type="button"
+				  class="btn btn-danger delete-sdc-btn"
+				  data-sdc-id="${Number(item.sdc_id)}"
+				  ${isActive ? "disabled" : ""}
+				>
+				  Delete
+				</button>
 
 				  <button
 				    type="button"
@@ -433,6 +443,19 @@
 			    "click",
 			    () => {
 				  loadSdcForEdit(item);
+			    }
+			);
+			
+			const deleteButton =
+			    row.querySelector(".delete-sdc-btn");
+
+			deleteButton.addEventListener(
+			    "click",
+			    () => {
+				  deleteSdc(
+					Number(item.sdc_id),
+					item.sdc_name
+				  );
 			    }
 			);
 
@@ -621,6 +644,69 @@
 		    });
 	    }
 
+	    async function deleteSdc(
+		    sdcId,
+		    sdcName
+		) {
+
+		    const confirmed =
+			  window.confirm(
+				`Delete SDC '${sdcName}'?`
+			  );
+
+		    if (!confirmed) {
+			  return;
+		    }
+
+		    clearMessage();
+
+		    try {
+
+			  const response =
+				await fetch(
+				    `/api/sdc/${sdcId}`,
+				    {
+					  method: "DELETE",
+					  headers: {
+						"Accept":
+						    "application/json"
+					  }
+				    }
+				);
+
+			  const data =
+				await response.json();
+
+			  if (!response.ok) {
+
+				throw new Error(
+				    data.detail ||
+				    "SDC could not be deleted."
+				);
+			  }
+
+			  showMessage(
+				data.message,
+				"success"
+			  );
+
+			  await loadSdcs();
+
+		    }
+		    catch (error) {
+
+			  console.error(
+				"SDC delete error:",
+				error
+			  );
+
+			  showMessage(
+				error.message,
+				"error"
+			  );
+		    }
+		}
+	    
 	    async function changeSdcStatus(
 		  sdcId,
 		  newStatus
