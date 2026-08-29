@@ -25,6 +25,7 @@ from api.tdc import router as tdc_router
 from api.sdc import (router as sdc_router, page_router as sdc_page_router)
 from api.test_execution import router as test_execution_router
 from api.reports import router as reports_router
+from api import execution_history
 
 from services.script_executor import ScriptExecutor
 from services.coverage_intelligence import get_coverage_dashboard
@@ -46,6 +47,7 @@ app.include_router(sdc_router)
 app.include_router(sdc_page_router)
 app.include_router(test_execution_router)
 app.include_router(reports_router)
+app.include_router(execution_history.router)
 
 templates = Jinja2Templates(directory="templates")
 app.mount(

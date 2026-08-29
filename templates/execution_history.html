@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Execution History</title>
+    
+    <link rel="stylesheet" href="/static/css/execution_history.css">
+</head>
+
+<body>
+
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2 class="h3 fw-bold text-dark mb-0">Execution History</h2>
+    </div>
+
+    <div class="card execution-card shadow-sm border-0">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th scope="col">Execution ID</th>
+                            <th scope="col">Test Case</th>
+                            <th scope="col">Start Time</th>
+                            <th scope="col">End Time</th>
+                            <th scope="col" class="text-end">Duration (s)</th>
+                            <th scope="col" class="text-center">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    {% for row in rows %}
+                        <tr>
+                            <td class="fw-semibold text-secondary">{{ row[0] }}</td>
+                            <td class="fw-medium">{{ row[1] }}</td>
+                            <td class="text-nowrap">{{ row[2] }}</td>
+                            <td class="text-nowrap">{{ row[3] }}</td>
+                            <td class="text-end font-monospace">{{ row[4] }}</td>
+                            <td class="text-center">
+                                {% if row[5] == 'SUCCESS' %}
+                                    <span class="status-badge status-success">
+                                        <i class="bi bi-check-circle-fill me-1"></i>SUCCESS
+                                    </span>
+                                {% elif row[5] == 'FAILED' %}
+                                    <span class="status-badge status-failed">
+                                        <i class="bi bi-x-circle-fill me-1"></i>FAILED
+                                    </span>
+                                {% else %}
+                                    <span class="status-badge status-default">
+                                        {{ row[5] }}
+                                    </span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                No execution history found.
+                            </td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</html>
