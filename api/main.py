@@ -26,6 +26,7 @@ from api.sdc import (router as sdc_router, page_router as sdc_page_router)
 from api.test_execution import router as test_execution_router
 from api.reports import router as reports_router
 from api import execution_history
+from api import execution_detail
 
 from services.script_executor import ScriptExecutor
 from services.coverage_intelligence import get_coverage_dashboard
@@ -48,6 +49,7 @@ app.include_router(sdc_page_router)
 app.include_router(test_execution_router)
 app.include_router(reports_router)
 app.include_router(execution_history.router)
+app.include_router(execution_detail.router)
 
 templates = Jinja2Templates(directory="templates")
 app.mount(
@@ -72,11 +74,77 @@ app.mount(
 @app.get("/dashboard")
 def dashboard(request: Request):
 
+    conn = get_connection()
+    cur = conn.cursor()
+
+    try:
+
+        cur.execute("""
+            SELECT COUNT(*)
+            FROM execution_master
+        """)
+        total_executions = cur.fetchone()[0] or 0
+
+        cur.execute("""
+            SELECT COUNT(*)
+            FROM execution_master
+            WHERE execution_status = 'SUCCESS'
+        """)
+        success_count = cur.fetchone()[0] or 0
+
+        cur.execute("""
+            SELECT COUNT(*)
+            FROM execution_master
+            WHERE execution_status = 'FAILED'
+        """)
+        failed_count = cur.fetchone()[0] or 0
+
+        cur.execute("""
+            SELECT COUNT(*)
+            FROM execution_master
+            WHERE execution_status = 'RUNNING'
+        """)
+        running_count = cur.fetchone()[0] or 0
+
+        cur.execute("""
+            SELECT
+                COALESCE(
+                    ROUND(AVG(duration_seconds)),
+                    0
+                )
+            FROM execution_master
+        """)
+        avg_runtime = cur.fetchone()[0] or 0
+
+        cur.execute("""
+            SELECT
+                execution_id,
+                test_case_id,
+                execution_status,
+                duration_seconds
+            FROM execution_master
+            ORDER BY execution_id DESC
+            LIMIT 1
+        """)
+
+        latest_execution = cur.fetchone()
+
+    finally:
+
+        cur.close()
+        conn.close()
+
     return templates.TemplateResponse(
         request=request,
         name="dashboard.html",
         context={
-            "title": "MC STAP 1"
+            "title": "MC STAP 1",
+            "total_executions": total_executions,
+            "success_count": success_count,
+            "failed_count": failed_count,
+            "running_count": running_count,
+            "avg_runtime": avg_runtime,
+            "latest_execution": latest_execution
         }
     )
     

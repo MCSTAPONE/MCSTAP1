@@ -1,0 +1,64 @@
+/* Execution Detail Specific Styling */
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background: #f4f4f4;
+}
+
+.box {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.box h2 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    color: #003366;
+}
+
+.box p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th {
+    background: #003366;
+    color: #ffffff;
+    padding: 10px;
+    text-align: left;
+    font-weight: 600;
+}
+
+td {
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* Status Badges */
+
+.status-badge {
+    font-weight: bold;
+    display: inline-block;
+}
+
+.success {
+    color: #28a745;
+}
+
+.failed {
+    color: #dc3545;
+}

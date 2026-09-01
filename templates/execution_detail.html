@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Execution Details</title>
+
+    <!-- Custom Standalone CSS -->
+    <link rel="stylesheet" href="/static/css/execution_detail.css">
+</head>
+
+<body>
+
+    <div class="box">
+        <h2>Execution Details</h2>
+
+        <p>
+            <b>Execution ID:</b> {{ execution[0] }}
+        </p>
+
+        <p>
+            <b>Test Case:</b> {{ execution[1] }}
+        </p>
+
+        <p>
+            <b>Start Time:</b> {{ execution[2] }}
+        </p>
+
+        <p>
+            <b>End Time:</b> {{ execution[3] }}
+        </p>
+
+        <p>
+            <b>Duration:</b> {{ execution[4] }} seconds
+        </p>
+
+        <p>
+            <b>Status:</b>
+            {% if execution[5] == 'SUCCESS' %}
+                <span class="status-badge success">SUCCESS</span>
+            {% elif execution[5] == 'FAILED' %}
+                <span class="status-badge failed">FAILED</span>
+            {% else %}
+                <span>{{ execution[5] }}</span>
+            {% endif %}
+        </p>
+    </div>
+
+    <div class="box">
+        <h2>Asset Execution Details</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>Sequence</th>
+                    <th>Asset</th>
+                    <th>Status</th>
+                    <th>Result</th>
+                </tr>
+            </thead>
+
+            <tbody>
+            {% for row in details %}
+                <tr>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[0] }}</td>
+                    <td>
+                        {% if row[2] == 'SUCCESS' %}
+                            <span class="status-badge success">SUCCESS</span>
+                        {% elif row[2] == 'FAILED' %}
+                            <span class="status-badge failed">FAILED</span>
+                        {% else %}
+                            {{ row[2] }}
+                        {% endif %}
+                    </td>
+                    <td>{{ row[3] }}</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="no-data">No asset execution details found.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</body>
+
+</html>
