@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Test Strategy</title>
+
+    <link rel="stylesheet" href="/static/css/create.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Create Test Strategy</h2>
+
+    <form method="post" action="/test-strategy/create">
+
+        <div class="form-row">
+            <label for="strategy_id">Strategy ID</label>
+            <input type="text" id="strategy_id" name="strategy_id" placeholder="TS0001" required>
+        </div>
+
+        <div class="form-row">
+            <label for="strategy_name">Strategy Name</label>
+            <input type="text" id="strategy_name" name="strategy_name" required>
+        </div>
+
+        <div class="form-row">
+            <label for="project_name">Project Name</label>
+            <input type="text" id="project_name" name="project_name">
+        </div>
+
+        <div class="form-row">
+            <label for="release_name">Release Name</label>
+            <input type="text" id="release_name" name="release_name">
+        </div>
+
+        <div class="form-row">
+            <label for="sap_module">SAP Module</label>
+            <input type="text" id="sap_module" name="sap_module">
+        </div>
+
+        <div class="form-row">
+            <label for="strategy_type">Strategy Type</label>
+            <select id="strategy_type" name="strategy_type">
+                <option value="Functional">Functional</option>
+                <option value="Regression">Regression</option>
+                <option value="Integration">Integration</option>
+                <option value="UAT">UAT</option>
+                <option value="Performance">Performance</option>
+                <option value="Smoke">Smoke</option>
+                <option value="End-to-End">End-to-End</option>
+            </select>
+        </div>
+
+        <div class="form-row">
+            <label for="owner">Owner</label>
+            <input type="text" id="owner" name="owner">
+        </div>
+
+        <div class="form-row">
+            <label for="review_date">Review Date</label>
+            <input type="date" id="review_date" name="review_date">
+        </div>
+
+        <div class="form-row">
+            <label for="status">Status</label>
+            <select id="status" name="status">
+                <option value="DRAFT">DRAFT</option>
+                <option value="REVIEW">REVIEW</option>
+                <option value="APPROVED">APPROVED</option>
+            </select>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="save-btn">Save Strategy</button>
+            <a href="/test-strategy" class="cancel-btn">Cancel</a>
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

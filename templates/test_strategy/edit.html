@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Strategy Workbench</title>
+    <link rel="stylesheet" href="/static/css/edit.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Strategy Details Section -->
+    <div class="section-card">
+        <h2 class="section-title">Test Strategy Details</h2>
+
+        <form method="post" action="/test-strategy/update/{{ strategy[0] }}">
+
+            <div class="grid-2">
+                <div>
+                    <div class="form-row">
+                        <label for="strategy_id">Strategy ID</label>
+                        <input type="text" id="strategy_id" name="strategy_id" value="{{ strategy[0] }}" readonly class="readonly-input">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="strategy_name">Strategy Name</label>
+                        <input type="text" id="strategy_name" name="strategy_name" value="{{ strategy[1] }}" required>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="project_name">Project Name</label>
+                        <input type="text" id="project_name" name="project_name" value="{{ strategy[2] }}">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="release_name">Release Name</label>
+                        <input type="text" id="release_name" name="release_name" value="{{ strategy[3] }}">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="status">Status</label>
+                        <select id="status" name="status">
+                            <option value="DRAFT" {% if strategy[8]=='DRAFT' %}selected{% endif %}>DRAFT</option>
+                            <option value="REVIEW" {% if strategy[8]=='REVIEW' %}selected{% endif %}>REVIEW</option>
+                            <option value="APPROVED" {% if strategy[8]=='APPROVED' %}selected{% endif %}>APPROVED</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="form-row">
+                        <label for="sap_module">SAP Module</label>
+                        <input type="text" id="sap_module" name="sap_module" value="{{ strategy[4] }}">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="strategy_type">Strategy Type</label>
+                        <select id="strategy_type" name="strategy_type">
+                            <option value="Functional" {% if strategy[5]=='Functional' %}selected{% endif %}>Functional</option>
+                            <option value="Regression" {% if strategy[5]=='Regression' %}selected{% endif %}>Regression</option>
+                            <option value="Integration" {% if strategy[5]=='Integration' %}selected{% endif %}>Integration</option>
+                            <option value="UAT" {% if strategy[5]=='UAT' %}selected{% endif %}>UAT</option>
+                            <option value="Performance" {% if strategy[5]=='Performance' %}selected{% endif %}>Performance</option>
+                            <option value="Smoke" {% if strategy[5]=='Smoke' %}selected{% endif %}>Smoke</option>
+                            <option value="End-to-End" {% if strategy[5]=='End-to-End' %}selected{% endif %}>End-to-End</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <label for="owner">Owner</label>
+                        <input type="text" id="owner" name="owner" value="{{ strategy[6] }}">
+                    </div>
+
+                    <div class="form-row">
+                        <label for="review_date">Review Date</label>
+                        <input type="date" id="review_date" name="review_date" value="{{ strategy[7] }}">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="save-btn">Update Strategy</button>
+                <a href="/test-strategy" class="cancel-btn">Back</a>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Business Objectives Section -->
+    <div class="section-card">
+        <h2 class="section-title">Business Objectives</h2>
+
+        <!-- Input Form Block -->
+        <form method="post" action="/test-strategy/objective/add" class="objective-form">
+            <input type="hidden" name="strategy_id" value="{{ strategy[0] }}">
+
+            <div class="grid-2">
+                <div class="form-row">
+                    <label for="objective_name">Objective Name</label>
+                    <input type="text" id="objective_name" name="objective_name" placeholder="Enter objective title" required>
+                </div>
+
+                <div class="form-row">
+                    <label for="description">Description</label>
+                    <input type="text" id="description" name="description" placeholder="Enter description">
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button type="submit" class="save-btn">Add Objective</button>
+            </div>
+        </form>
+
+        <!-- Clean Data Table Structure -->
+        <table class="objectives-table">
+            <thead>
+                <tr>
+                    <th style="width: 80px;">ID</th>
+                    <th style="width: 30%;">Objective Name</th>
+                    <th>Description</th>
+                    <th style="width: 100px; text-align: center;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for obj in objectives %}
+                <tr>
+                    <td>{{ obj[0] }}</td>
+                    <td><strong>{{ obj[1] }}</strong></td>
+                    <td>{{ obj[2] }}</td>
+                    <td style="text-align: center;">
+                        <a href="/test-strategy/objective/delete/{{ obj[0] }}" class="delete-btn">Delete</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="4" class="empty-cell">No objectives added yet.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Scope Section -->
+<div class="section-card">
+    <h2 class="section-title">Test Scope</h2>
+
+    <!-- Input Form Block -->
+    <form method="post" action="/test-strategy/scope/add" class="objective-form">
+        <input type="hidden" name="strategy_id" value="{{ strategy[0] }}">
+
+        <div class="grid-2">
+            <div class="form-row">
+                <label for="scope_type">Scope Type</label>
+                <select id="scope_type" name="scope_type">
+                    <option value="IN_SCOPE">IN_SCOPE</option>
+                    <option value="OUT_SCOPE">OUT_SCOPE</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <label for="process_name">Process Name</label>
+                <input 
+                    type="text" 
+                    id="process_name" 
+                    name="process_name" 
+                    placeholder="e.g. FI" 
+                    required>
+            </div>
+        </div>
+
+        <div class="btn-row">
+            <button type="submit" class="save-btn">Add Scope</button>
+        </div>
+    </form>
+
+    <!-- Clean Data Table Structure -->
+    <table class="objectives-table">
+        <thead>
+            <tr>
+                <th style="width: 80px;">ID</th>
+                <th style="width: 200px;">Scope Type</th>
+                <th>Process Name</th>
+                <th style="width: 100px; text-align: center;">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for scope in scopes %}
+            <tr>
+                <td>{{ scope[0] }}</td>
+                <td>
+                    <span class="{% if scope[1] == 'IN_SCOPE' %}scope-in{% else %}scope-out{% endif %}">
+                        {{ scope[1] }}
+                    </span>
+                </td>
+                <td><strong>{{ scope[2] }}</strong></td>
+                <td style="text-align: center;">
+                    <a href="/test-strategy/scope/delete/{{ scope[0] }}" class="delete-btn">Delete</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="4" class="empty-cell">No scope items added yet.</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+    <!-- Risk Section -->
+    <div class="section-card">
+	    <h2 class="section-title">Risk Assessment</h2>
+
+	    <!-- Input Form Block -->
+	    <form method="post" action="/test-strategy/risk/add" class="objective-form">
+		  <input type="hidden" name="strategy_id" value="{{ strategy[0] }}">
+
+		  <div class="grid-2">
+			<div class="form-row">
+			    <label for="business_process">Business Process</label>
+			    <input 
+				  type="text" 
+				  id="business_process" 
+				  name="business_process" 
+				  placeholder="e.g. Vendor Invoice Processing" 
+				  required>
+			</div>
+
+			<div class="grid-2">
+			    <div class="form-row">
+				  <label for="impact_score">Impact (1-5)</label>
+				  <select id="impact_score" name="impact_score">
+					<option value="1">1 - Very Low</option>
+					<option value="2">2 - Low</option>
+					<option value="3">3 - Medium</option>
+					<option value="4">4 - High</option>
+					<option value="5">5 - Critical</option>
+				  </select>
+			    </div>
+
+			    <div class="form-row">
+				  <label for="probability_score">Probability (1-5)</label>
+				  <select id="probability_score" name="probability_score">
+					<option value="1">1 - Rare</option>
+					<option value="2">2 - Unlikely</option>
+					<option value="3">3 - Moderate</option>
+					<option value="4">4 - Likely</option>
+					<option value="5">5 - Almost Certain</option>
+				  </select>
+			    </div>
+			</div>
+		  </div>
+
+		  <div class="btn-row">
+			<button type="submit" class="save-btn">Add Risk</button>
+		  </div>
+	    </form>
+
+	    <!-- Clean Data Table Structure -->
+	    <table class="objectives-table">
+		  <thead>
+			<tr>
+			    <th style="width: 60px;">ID</th>
+			    <th>Business Process</th>
+			    <th style="width: 90px; text-align: center;">Impact</th>
+			    <th style="width: 110px; text-align: center;">Probability</th>
+			    <th style="width: 100px; text-align: center;">Risk Score</th>
+			    <th style="width: 110px; text-align: center;">Risk Level</th>
+			    <th style="width: 100px; text-align: center;">Action</th>
+			</tr>
+		  </thead>
+		  <tbody>
+		  {% for risk in risks %}
+			<tr>
+			    <td>{{ risk[0] }}</td>
+			    <td><strong>{{ risk[1] }}</strong></td>
+			    <td style="text-align: center;">{{ risk[2] }}</td>
+			    <td style="text-align: center;">{{ risk[3] }}</td>
+			    <td style="text-align: center;"><strong>{{ risk[4] }}</strong></td>
+			    <td style="text-align: center;">{{ risk[5] }}</td>
+			    <td style="text-align: center;">
+				  <a href="/test-strategy/risk/delete/{{ risk[0] }}" class="delete-btn">Delete</a>
+			    </td>
+			</tr>
+		  {% else %}
+			<tr>
+			    <td colspan="7" class="empty-cell">No risk assessments added yet.</td>
+			</tr>
+		  {% endfor %}
+		  </tbody>
+	    </table>
+	</div>
+
+</div>
+
+</body>
+
+</html>

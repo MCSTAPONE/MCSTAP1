@@ -27,6 +27,7 @@ from api.test_execution import router as test_execution_router
 from api.reports import router as reports_router
 from api import execution_history
 from api import execution_detail
+from api.test_strategy import router as test_strategy_router
 
 from services.script_executor import ScriptExecutor
 from services.coverage_intelligence import get_coverage_dashboard
@@ -50,6 +51,7 @@ app.include_router(test_execution_router)
 app.include_router(reports_router)
 app.include_router(execution_history.router)
 app.include_router(execution_detail.router)
+app.include_router(test_strategy_router)
 
 templates = Jinja2Templates(directory="templates")
 app.mount(
