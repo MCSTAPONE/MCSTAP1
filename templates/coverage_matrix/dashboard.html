@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coverage Matrix</title>
+    <link rel="stylesheet" href="/static/css/list.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header Row with Navigation -->
+    <div class="header-row">
+        <h2>Coverage Matrix</h2>
+
+        <div class="header-actions">
+            <a href="/dashboard" class="back-btn">
+                Dashboard
+            </a>
+        </div>
+    </div>
+
+    <!-- Summary Metrics Section -->
+    <div class="section-card" style="margin-bottom: 24px;">
+        <table class="objectives-table summary-table">
+            <tbody>
+                <tr>
+                    <td style="width: 250px;"><strong>Total Strategies</strong></td>
+                    <td>{{ summary.strategies }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Total Test Plans</strong></td>
+                    <td>{{ summary.plans }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Assigned Test Cases</strong></td>
+                    <td>{{ summary.assigned_cases }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Executed Test Cases</strong></td>
+                    <td>{{ summary.executed_cases }}</td>
+                </tr>
+                <tr>
+                    <td><strong>Coverage Percentage</strong></td>
+                    <td><strong>{{ summary.coverage }}%</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Release Status</strong></td>
+                    <td>
+                        <span class="status-badge {% if summary.release_status == 'READY' or summary.release_status == 'APPROVED' %}status-approved{% else %}status-review{% endif %}">
+                            {{ summary.release_status }}
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="section-card">
+	    <h2 class="section-title">Coverage By Plan</h2>
+
+	    <table class="objectives-table">
+		  <thead>
+			<tr>
+			    <th style="width: 100px;">Plan ID</th>
+			    <th>Plan Name</th>
+			    <th style="width: 100px; text-align: center;">Assigned</th>
+			    <th style="width: 100px; text-align: center;">Executed</th>
+			    <th style="width: 120px; text-align: center;">Coverage %</th>
+			    <th style="width: 120px; text-align: center;">Status</th>
+			</tr>
+		  </thead>
+		  <tbody>
+		  {% for plan in plan_coverage %}
+			<tr>
+			    <td><strong>{{ plan.plan_id }}</strong></td>
+			    <td>{{ plan.plan_name }}</td>
+			    <td style="text-align: center;">{{ plan.assigned }}</td>
+			    <td style="text-align: center;">{{ plan.executed }}</td>
+			    <td style="text-align: center;"><strong>{{ plan.coverage }}%</strong></td>
+			    <td style="text-align: center;">
+				  <span class="status-badge status-{{ plan.status|lower }}">
+					{{ plan.status }}
+				  </span>
+			    </td>
+			</tr>
+		  {% else %}
+			<tr>
+			    <td colspan="6" class="empty-cell">No plan coverage data available.</td>
+			</tr>
+		  {% endfor %}
+		  </tbody>
+	    </table>
+	</div>
+	
+	<div class="section-card">
+	    <h2 class="section-title">Coverage By Strategy</h2>
+
+	    <table class="objectives-table">
+		  <thead>
+			<tr>
+			    <th style="width: 110px;">Strategy ID</th>
+			    <th>Strategy Name</th>
+			    <th style="width: 80px; text-align: center;">Plans</th>
+			    <th style="width: 90px; text-align: center;">Assigned</th>
+			    <th style="width: 90px; text-align: center;">Executed</th>
+			    <th style="width: 110px; text-align: center;">Coverage %</th>
+			    <th style="width: 110px; text-align: center;">Status</th>
+			</tr>
+		  </thead>
+		  <tbody>
+		  {% for strategy in strategy_coverage %}
+			<tr>
+			    <td><strong>{{ strategy.strategy_id }}</strong></td>
+			    <td>{{ strategy.strategy_name }}</td>
+			    <td style="text-align: center;">{{ strategy.plans }}</td>
+			    <td style="text-align: center;">{{ strategy.assigned }}</td>
+			    <td style="text-align: center;">{{ strategy.executed }}</td>
+			    <td style="text-align: center;"><strong>{{ strategy.coverage }}%</strong></td>
+			    <td style="text-align: center;">
+				  <span class="status-badge status-{{ strategy.status|lower }}">
+					{{ strategy.status }}
+				  </span>
+			    </td>
+			</tr>
+		  {% else %}
+			<tr>
+			    <td colspan="7" class="empty-cell">No strategy coverage data available.</td>
+			</tr>
+		  {% endfor %}
+		  </tbody>
+	    </table>
+	</div>
+
+</div>
+
+</body>
+
+</html>

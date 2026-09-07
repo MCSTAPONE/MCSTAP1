@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Plan Workbench</title>
+    <link rel="stylesheet" href="/static/css/edit.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Page Header with Navigation -->
+    <div class="page-header">
+        <h2 class="page-title">Test Plan Workbench</h2>
+    </div>
+    <div class="section-card">
+	    <h2 class="section-title">Plan Summary</h2>
+
+	    <table class="objectives-table summary-table">
+		  <tbody>
+			<tr>
+			    <td style="width: 250px;"><strong>Resources Assigned</strong></td>
+			    <td>{{ resource_count }}</td>
+			</tr>
+			<tr>
+			    <td><strong>Target Systems</strong></td>
+			    <td>{{ target_count }}</td>
+			</tr>
+			<tr>
+			    <td><strong>Test Cases Assigned</strong></td>
+			    <td>{{ test_case_count }}</td>
+			</tr>
+			<tr>
+			    <td><strong>Execution Readiness</strong></td>
+			    <td>
+				  <span class="status-badge {% if readiness == 'READY' %}status-approved{% else %}status-review{% endif %}">
+					{{ readiness }}
+				  </span>
+			    </td>
+			</tr>
+		  </tbody>
+	    </table>
+	</div>
+
+    <!-- Plan Details Section -->
+    <div class="section-card">
+        <h2 class="section-title">Plan Details</h2>
+
+        <div class="grid-2">
+            <div>
+                <div class="form-row">
+                    <label>Plan ID</label>
+                    <input type="text" value="{{ plan[0] }}" readonly class="readonly-input">
+                </div>
+
+                <div class="form-row">
+                    <label>Strategy</label>
+                    <input type="text" value="{{ plan[1] }}" readonly class="readonly-input">
+                </div>
+
+                <div class="form-row">
+                    <label>Plan Name</label>
+                    <input type="text" value="{{ plan[2] }}" readonly class="readonly-input">
+                </div>
+            </div>
+
+            <div>
+                <div class="form-row">
+                    <label>Cycle Name</label>
+                    <input type="text" value="{{ plan[3] }}" readonly class="readonly-input">
+                </div>
+
+                <div class="form-row">
+                    <label>Status</label>
+                    <div class="status-wrapper">
+                        <span class="status-badge status-{{ plan[6]|lower }}">
+                            {{ plan[6] }}
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Resources Management Section -->
+    <div class="section-card">
+        <h2 class="section-title">Resources</h2>
+
+        <!-- Form for Adding New Resource -->
+        <form method="post" action="/test-plan/resource/add" class="objective-form">
+            <input type="hidden" name="plan_id" value="{{ plan[0] }}">
+
+            <div class="grid-2">
+                <div class="form-row">
+                    <label for="resource_name">Resource Name</label>
+                    <input 
+                        type="text" 
+                        id="resource_name" 
+                        name="resource_name" 
+                        placeholder="e.g. Biranchi" 
+                        required>
+                </div>
+
+                <div class="form-row">
+                    <label for="role_name">Role</label>
+                    <select id="role_name" name="role_name" required>
+                        <option value="Tester">Tester</option>
+                        <option value="Lead">Lead</option>
+                        <option value="Business User">Business User</option>
+                        <option value="SME">SME</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="btn-row">
+                <button type="submit" class="save-btn">Add Resource</button>
+		    <a href="/test-plan" class="cancel-btn">Back</a>
+            </div>
+        </form>
+
+        <!-- Resources Data Table -->
+        <table class="objectives-table">
+            <thead>
+                <tr>
+                    <th>Resource Name</th>
+                    <th style="width: 200px;">Role</th>
+                    <th style="width: 100px; text-align: center;">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for resource in resources %}
+                <tr>
+                    <td><strong>{{ resource[1] }}</strong></td>
+                    <td>{{ resource[2] }}</td>
+                    <td style="text-align: center;">
+                        <a href="/test-plan/resource/delete/{{ resource[0] }}" class="delete-btn">Delete</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="3" class="empty-cell">No resources assigned to this plan yet.</td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+	<div class="section-card">
+	    <h2 class="section-title">Target Systems</h2>
+
+	    <!-- Form for Adding Target System -->
+	    <form method="post" action="/test-plan/target/add" class="objective-form">
+		  <input type="hidden" name="plan_id" value="{{ plan[0] }}">
+
+		  <div class="grid-2">
+			<div class="form-row">
+			    <label for="sdc_id">SDC Target</label>
+			    <select id="sdc_id" name="sdc_id" required>
+				  <option value="" disabled selected>-- Select Target System --</option>
+				  {% for sdc in available_sdcs %}
+					<option value="{{ sdc[0] }}">{{ sdc[1] }}</option>
+				  {% endfor %}
+			    </select>
+			</div>
+		  </div>
+
+		  <div class="btn-row">
+			<button type="submit" class="save-btn">Add Target</button>
+		  </div>
+	    </form>
+
+	    <!-- Target Systems Data Table -->
+	    <table class="objectives-table">
+		  <thead>
+			<tr>
+			    <th>SDC Name</th>
+			    <th style="width: 200px;">Environment</th>
+			    <th style="width: 100px; text-align: center;">Action</th>
+			</tr>
+		  </thead>
+		  <tbody>
+		  {% for target in targets %}
+			<tr>
+			    <td><strong>{{ target[1] }}</strong></td>
+			    <td>{{ target[2] }}</td>
+			    <td style="text-align: center;">
+				  <a href="/test-plan/target/delete/{{ target[0] }}" class="delete-btn">Delete</a>
+			    </td>
+			</tr>
+		  {% else %}
+			<tr>
+			    <td colspan="3" class="empty-cell">No target systems assigned to this plan yet.</td>
+			</tr>
+		  {% endfor %}
+		  </tbody>
+	    </table>
+	</div>
+	
+	<div class="section-card">
+	    <h2 class="section-title">Assigned Test Cases</h2>
+
+	    <!-- Form for Assigning Test Case -->
+	    <form method="post" action="/test-plan/test-case/add" class="objective-form">
+		  <input type="hidden" name="plan_id" value="{{ plan[0] }}">
+
+		  <div class="grid-2">
+			<div class="form-row">
+			    <label for="test_case_id">Test Case</label>
+			    <select id="test_case_id" name="test_case_id" required>
+				  <option value="" disabled selected>-- Select Test Case --</option>
+				  {% for tc in available_test_cases %}
+					<option value="{{ tc[0] }}">{{ tc[0] }} - {{ tc[1] }}</option>
+				  {% endfor %}
+			    </select>
+			</div>
+		  </div>
+
+		  <div class="btn-row">
+			<button type="submit" class="save-btn">Add Test Case</button>
+		  </div>
+	    </form>
+
+	    <!-- Test Cases Data Table -->
+	    <table class="objectives-table">
+		  <thead>
+			<tr>
+			    <th style="width: 140px;">Test Case ID</th>
+			    <th>Title</th>
+			    <th style="width: 100px; text-align: center;">Action</th>
+			</tr>
+		  </thead>
+		  <tbody>
+		  {% for tc in test_cases %}
+			<tr>
+			    <td><strong>{{ tc[1] }}</strong></td>
+			    <td>{{ tc[2] }}</td>
+			    <td style="text-align: center;">
+				  <a href="/test-plan/test-case/delete/{{ tc[0] }}" class="delete-btn">Delete</a>
+			    </td>
+			</tr>
+		  {% else %}
+			<tr>
+			    <td colspan="3" class="empty-cell">No test cases assigned to this plan yet.</td>
+			</tr>
+		  {% endfor %}
+		  </tbody>
+	    </table>
+	</div>
+
+</div>
+
+</body>
+
+</html>
