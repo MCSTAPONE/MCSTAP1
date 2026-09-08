@@ -15,10 +15,10 @@ service = CoverageMatrixService()
 def coverage_matrix(request: Request):
 
     summary = service.get_coverage_summary()
-
-    plan_coverage = service.get_plan_coverage()
-    
-    strategy_coverage = service.get_strategy_coverage()
+    plan_coverage = service.get_plan_coverage()       
+    strategy_coverage = service.get_strategy_coverage()     
+    risk_coverage = service.get_risk_coverage()
+    readiness = service.get_release_readiness()
 
     return templates.TemplateResponse(
         request=request,
@@ -26,6 +26,10 @@ def coverage_matrix(request: Request):
         context={
             "summary": summary,
             "plan_coverage": plan_coverage,
-		"strategy_coverage": strategy_coverage
+			"strategy_coverage": strategy_coverage,
+            "risk_coverage": risk_coverage,
+            "readiness": readiness
         }
     )
+    
+    

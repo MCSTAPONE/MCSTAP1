@@ -235,3 +235,119 @@ class CoverageMatrixService:
             })
 
         return strategy_rows
+
+    def get_risk_coverage(self):
+
+        conn = get_connection()
+        cur = conn.cursor()
+
+        try:
+
+            cur.execute("""
+                SELECT
+                    strategy_id,
+                    business_process,
+                    risk_score,
+                    risk_level
+                FROM strategy_risk
+                ORDER BY
+                    risk_score DESC
+            """)
+
+            rows = cur.fetchall()
+
+        finally:
+
+            cur.close()
+            conn.close()
+
+        risk_rows = []
+
+        for row in rows:
+
+            if row[3] == "HIGH":
+                coverage_status = "🔴 AT RISK"
+
+            elif row[3] == "MEDIUM":
+                coverage_status = "🟡 MONITOR"
+
+            else:
+                coverage_status = "🟢 LOW RISK"
+
+            risk_rows.append({
+                "strategy_id": row[0],
+                "business_process": row[1],
+                "risk_score": row[2],
+                "risk_level": row[3],
+                "coverage_status": coverage_status
+            })
+
+        return risk_rows
+    
+    def get_release_readiness(self):
+
+        conn = get_connection()
+        cur = conn.cursor()
+
+        try:
+
+            cur.execute("""
+                SELECT COUNT(*)
+                FROM strategy_risk
+                WHERE risk_level = 'HIGH'
+            """)
+            total_high_risks = cur.fetchone()[0]
+
+            cur.execute("""
+                SELECT COUNT(*)
+                FROM strategy_risk
+                WHERE risk_level = 'HIGH'
+                AND risk_score >= 15
+            """)
+            open_high_risks = cur.fetchone()[0]
+
+            cur.execute("""
+                SELECT COUNT(*)
+                FROM test_plan_case
+            """)
+            assigned_cases = cur.fetchone()[0]
+
+            cur.execute("""
+                SELECT COUNT(DISTINCT tpc.test_case_id)
+                FROM test_plan_case tpc
+                JOIN test_cases tc
+                    ON tpc.test_case_id = tc.test_case_id
+                JOIN test_execution_runs ter
+                    ON tc.id = ter.test_case_db_id
+                WHERE ter.execution_status = 'SUCCESS'
+            """)
+            executed_cases = cur.fetchone()[0]
+
+        finally:
+
+            cur.close()
+            conn.close()
+
+        coverage = 0
+
+        if assigned_cases > 0:
+            coverage = round(
+                (executed_cases / assigned_cases) * 100,
+                2
+            )
+
+        if coverage >= 80 and open_high_risks == 0:
+            recommendation = "🟢 READY FOR RELEASE"
+
+        elif coverage >= 50:
+            recommendation = "🟡 PARTIAL READINESS"
+
+        else:
+            recommendation = "🔴 NOT READY"
+
+        return {
+            "coverage": coverage,
+            "total_high_risks": total_high_risks,
+            "open_high_risks": open_high_risks,
+            "recommendation": recommendation
+        }

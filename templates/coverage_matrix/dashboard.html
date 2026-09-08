@@ -25,39 +25,50 @@
 
     <!-- Summary Metrics Section -->
     <div class="section-card" style="margin-bottom: 24px;">
-        <table class="objectives-table summary-table">
-            <tbody>
-                <tr>
-                    <td style="width: 250px;"><strong>Total Strategies</strong></td>
-                    <td>{{ summary.strategies }}</td>
-                </tr>
-                <tr>
-                    <td><strong>Total Test Plans</strong></td>
-                    <td>{{ summary.plans }}</td>
-                </tr>
-                <tr>
-                    <td><strong>Assigned Test Cases</strong></td>
-                    <td>{{ summary.assigned_cases }}</td>
-                </tr>
-                <tr>
-                    <td><strong>Executed Test Cases</strong></td>
-                    <td>{{ summary.executed_cases }}</td>
-                </tr>
-                <tr>
-                    <td><strong>Coverage Percentage</strong></td>
-                    <td><strong>{{ summary.coverage }}%</strong></td>
-                </tr>
-                <tr>
-                    <td><strong>Release Status</strong></td>
-                    <td>
-                        <span class="status-badge {% if summary.release_status == 'READY' or summary.release_status == 'APPROVED' %}status-approved{% else %}status-review{% endif %}">
-                            {{ summary.release_status }}
-                        </span>
-                    </td>
-                </tr>
-            </tbody>
-        </table>
-    </div>
+
+	    <div class="kpi-grid">
+
+		  <div class="kpi-card">
+			<div class="kpi-title">Strategies</div>
+			<div class="kpi-value">{{ summary.strategies }}</div>
+		  </div>
+
+		  <div class="kpi-card">
+			<div class="kpi-title">Plans</div>
+			<div class="kpi-value">{{ summary.plans }}</div>
+		  </div>
+
+		  <div class="kpi-card">
+			<div class="kpi-title">Assigned Cases</div>
+			<div class="kpi-value">{{ summary.assigned_cases }}</div>
+		  </div>
+
+		  <div class="kpi-card">
+			<div class="kpi-title">Executed Cases</div>
+			<div class="kpi-value">{{ summary.executed_cases }}</div>
+		  </div>
+
+		  <div class="kpi-card">
+			<div class="kpi-title">Coverage</div>
+			<div class="kpi-value">{{ summary.coverage }}%</div>
+		  </div>
+
+		  <div class="kpi-card">
+			<div class="kpi-title">Release Status</div>
+			<div class="kpi-status">
+			    {% if summary.release_status == 'READY' %}
+				  <span class="badge-green">READY</span>
+			    {% elif summary.release_status == 'AMBER' %}
+				  <span class="badge-amber">PARTIAL</span>
+			    {% else %}
+				  <span class="badge-red">NOT READY</span>
+			    {% endif %}
+			</div>
+		  </div>
+
+	    </div>
+
+	</div>
     
     <div class="section-card">
 	    <h2 class="section-title">Coverage By Plan</h2>
@@ -80,7 +91,30 @@
 			    <td>{{ plan.plan_name }}</td>
 			    <td style="text-align: center;">{{ plan.assigned }}</td>
 			    <td style="text-align: center;">{{ plan.executed }}</td>
-			    <td style="text-align: center;"><strong>{{ plan.coverage }}%</strong></td>
+			    <td style="text-align: center;">
+
+				    <div class="progress-container">
+
+					  <div
+						class="progress-bar
+
+						{% if plan.coverage >= 80 %}
+						    progress-green
+						{% elif plan.coverage >= 50 %}
+						    progress-amber
+						{% else %}
+						    progress-red
+						{% endif %}"
+
+						style="width: {{ plan.coverage }}%;">
+
+					  </div>
+
+				    </div>
+
+				    <strong>{{ plan.coverage }}%</strong>
+
+				</td>
 			    <td style="text-align: center;">
 				  <span class="status-badge status-{{ plan.status|lower }}">
 					{{ plan.status }}
@@ -119,7 +153,30 @@
 			    <td style="text-align: center;">{{ strategy.plans }}</td>
 			    <td style="text-align: center;">{{ strategy.assigned }}</td>
 			    <td style="text-align: center;">{{ strategy.executed }}</td>
-			    <td style="text-align: center;"><strong>{{ strategy.coverage }}%</strong></td>
+			    <td style="text-align: center;">
+
+				    <div class="progress-container">
+
+					  <div
+						class="progress-bar
+
+						{% if strategy.coverage >= 80 %}
+						    progress-green
+						{% elif strategy.coverage >= 50 %}
+						    progress-amber
+						{% else %}
+						    progress-red
+						{% endif %}"
+
+						style="width: {{ strategy.coverage }}%;">
+
+					  </div>
+
+				    </div>
+
+				    <strong>{{ strategy.coverage }}%</strong>
+
+				</td>
 			    <td style="text-align: center;">
 				  <span class="status-badge status-{{ strategy.status|lower }}">
 					{{ strategy.status }}
@@ -134,6 +191,94 @@
 		  </tbody>
 	    </table>
 	</div>
+	
+	<br>
+
+	<div class="section-card">
+
+	    <h3>Risk Coverage Matrix</h3>
+
+	    <table>
+
+		  <thead>
+
+			<tr>
+
+			    <th>Strategy</th>
+			    <th>Business Process</th>
+			    <th>Risk Score</th>
+			    <th>Risk Level</th>
+			    <th style="width: 110px; text-align: center;">Status</th>
+
+			</tr>
+
+		  </thead>
+
+		  <tbody>
+
+		  {% for risk in risk_coverage %}
+
+		  <tr>
+
+			<td>{{ risk.strategy_id }}</td>
+
+			<td>{{ risk.business_process }}</td>
+
+			<td>{{ risk.risk_score }}</td>
+
+			<td>{{ risk.risk_level }}</td>
+
+			<td class="text-center">{{ risk.coverage_status }}</td>
+
+		  </tr>
+
+		  {% endfor %}
+
+		  </tbody>
+
+	    </table>
+
+	</div>
+	
+	<section class="section-card" aria-labelledby="readiness-title">
+
+	    <h2 id="readiness-title" class="section-title">
+		  Release Readiness Assessment
+	    </h2>
+
+	    <div class="kpi-grid">
+
+		  <article class="kpi-card">
+			<h3 class="kpi-title">Overall Coverage</h3>
+			<div class="kpi-value">{{ readiness.coverage }}%</div>
+		  </article>
+
+		  <article class="kpi-card">
+			<h3 class="kpi-title">High Risks</h3>
+			<div class="kpi-value">{{ readiness.total_high_risks }}</div>
+		  </article>
+
+		  <article class="kpi-card">
+			<h3 class="kpi-title">Open Risks</h3>
+			<div class="kpi-value">{{ readiness.open_high_risks }}</div>
+		  </article>
+
+		  <article class="kpi-card">
+			<h3 class="kpi-title">Recommendation</h3>
+			<div class="kpi-status">
+			    {% if 'READY FOR RELEASE' in readiness.recommendation %}
+				  <span class="badge-green">READY</span>
+			    {% elif 'PARTIAL' in readiness.recommendation %}
+				  <span class="badge-amber">PARTIAL</span>
+			    {% else %}
+				  <span class="badge-red">NOT READY</span>
+			    {% endif %}
+			</div>
+		  </article>
+
+	    </div>
+
+	</section>
 
 </div>
 
