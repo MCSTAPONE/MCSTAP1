@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        BW Dependency Repository
+    </title>
+
+    <link rel="stylesheet"
+          href="/static/css/list.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header-row">
+
+        <h2>
+            BW Dependency Repository
+        </h2>
+
+        <div class="header-actions">
+
+            <a href="/dashboard"
+               class="back-btn">
+
+                Dashboard
+
+            </a>
+
+            <a href="/bw-dependency/create"
+               class="create-btn">
+
+                + Create BW Object
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th style="width:80px;">
+                ID
+            </th>
+
+            <th>
+                BW Object Name
+            </th>
+
+            <th style="width:180px;">
+                Object Type
+            </th>
+
+            <th style="width:180px;">
+                Owner
+            </th>
+
+            <th style="width:120px;">
+                Criticality
+            </th>
+
+            <th style="width:120px;">
+                Status
+            </th>
+
+            <th style="width:150px;text-align:center;">
+                Action
+            </th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for item in objects %}
+
+        <tr>
+
+            <td>
+                <strong>
+                    {{ item.id }}
+                </strong>
+            </td>
+
+            <td>
+                {{ item.bw_object_name }}
+            </td>
+
+            <td>
+                {{ item.bw_object_type }}
+            </td>
+
+            <td>
+                {{ item.owner }}
+            </td>
+
+            <td>
+
+                <span class="status-badge status-{{ item.criticality|lower }}">
+
+                    {{ item.criticality }}
+
+                </span>
+
+            </td>
+
+            <td>
+
+                <span class="status-badge status-active">
+
+                    {{ item.status }}
+
+                </span>
+
+            </td>
+
+            <td style="text-align:center;">
+
+                <a href="/bw-dependency/view/{{ item.id }}">
+
+                    View
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+
+            <td colspan="7"
+                class="empty-cell">
+
+                No BW objects found.
+                Click "+ Create BW Object" to begin.
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

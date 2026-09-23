@@ -19,6 +19,7 @@ def coverage_matrix(request: Request):
     strategy_coverage = service.get_strategy_coverage()     
     risk_coverage = service.get_risk_coverage()
     readiness = service.get_release_readiness()
+    risk_heatmap = service.get_risk_heatmap()
 
     return templates.TemplateResponse(
         request=request,
@@ -28,7 +29,8 @@ def coverage_matrix(request: Request):
             "plan_coverage": plan_coverage,
 			"strategy_coverage": strategy_coverage,
             "risk_coverage": risk_coverage,
-            "readiness": readiness
+            "readiness": readiness,
+            "risk_heatmap": risk_heatmap
         }
     )
     

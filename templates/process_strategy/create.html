@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Process Strategy Mapping</title>
+
+    <link rel="stylesheet" href="/static/css/create.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="section-card">
+
+        <h2 class="section-title">
+
+            Create Process Strategy Mapping
+
+        </h2>
+
+        <form method="post"
+              action="/process-strategy/create">
+
+            <div class="grid-2">
+
+                <div>
+
+                    <div class="form-row">
+
+                        <label for="flow_id">
+
+                            Business Process
+
+                        </label>
+
+                        <select id="flow_id"
+                                name="flow_id"
+                                required>
+
+                            <option value=""
+                                    disabled
+                                    selected>
+
+                                -- Select Business Process --
+
+                            </option>
+
+                            {% for flow in flows %}
+
+                            <option value="{{ flow[0] }}">
+
+                                {{ flow[2] }} - {{ flow[1] }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <div>
+
+                    <div class="form-row">
+
+                        <label for="strategy_id">
+
+                            Strategy
+
+                        </label>
+
+                        <select id="strategy_id"
+                                name="strategy_id"
+                                required>
+
+                            <option value=""
+                                    disabled
+                                    selected>
+
+                                -- Select Strategy --
+
+                            </option>
+
+                            {% for strategy in strategies %}
+
+                            <option value="{{ strategy[0] }}">
+
+                                {{ strategy[0] }} - {{ strategy[1] }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <button type="submit"
+                        class="save-btn">
+
+                    Save Mapping
+
+                </button>
+
+                <a href="/process-strategy" class="back-btn">
+
+                    Back
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
+                  

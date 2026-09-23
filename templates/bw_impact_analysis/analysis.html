@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        BW Impact Analysis
+    </title>
+
+    <link rel="stylesheet" href="/static/css/list.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header-row">
+
+        <h2>
+            BW Impact Analysis
+        </h2>
+
+        <div class="header-actions">
+
+            <a href="/dashboard" class="back-btn">
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <form action="/bw_impact_analysis" method="get">
+
+        <div class="form-group"
+             style="display:flex;
+                    gap:12px;
+                    align-items:center;
+                    margin-bottom:20px;">
+
+            <label for="object_id">
+
+                Select BW Object:
+
+            </label>
+
+            <select id="object_id"
+                    name="object_id"
+                    required
+                    style="padding:8px 12px;
+                           border-radius:6px;
+                           border:1px solid #cbd5e1;">
+
+                <option value=""
+                        disabled
+                        selected>
+
+                    Select Object
+
+                </option>
+
+                {% for obj in objects %}
+
+                <option value="{{ obj.id }}"
+                    {% if selected_object_id
+                    and selected_object_id|int == obj.id|int %}
+                    selected
+                    {% endif %}>
+
+                    {{ obj.bw_object_name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button class="create-btn"
+                    type="submit">
+
+                Analyze Impact
+
+            </button>
+
+        </div>
+
+    </form>
+
+    {% if analysis %}
+
+    <div class="summary-box"
+         style="background:#ffffff;
+                border:1px solid #e2e8f0;
+                border-radius:8px;
+                padding:16px;
+                margin-bottom:20px;
+                box-shadow:0 1px 3px rgba(0,0,0,0.05);">
+
+        <h3>
+            Impact Summary
+        </h3>
+
+        <p>
+
+            <strong>
+                Affected Objects:
+            </strong>
+
+            {{ analysis.impact_count }}
+
+        </p>
+
+        <p>
+
+		    <strong>
+			  Dependency Depth:
+		    </strong>
+
+		    {{ analysis.dependency_depth }}
+
+		</p>
+
+		<p>
+
+		    <strong>
+			  Affected Processes:
+		    </strong>
+
+		    {{ analysis.affected_processes|length }}
+
+		</p>
+
+		<p>
+
+		    <strong>
+			  Affected Owners:
+		    </strong>
+
+		    {{ analysis.affected_owners|length }}
+
+		</p>
+
+		<p>
+
+		    <strong>
+			  Affected Areas:
+		    </strong>
+
+		    {{ analysis.affected_areas|length }}
+
+		</p>
+
+    </div>
+
+    <div class="summary-box"
+         style="background:#ffffff;
+                border:1px solid #e2e8f0;
+                border-radius:8px;
+                padding:16px;
+                margin-bottom:20px;">
+
+        <h3>
+            Business Impact
+        </h3>
+
+        <p>
+
+            <strong>
+                Business Impact:
+            </strong>
+
+            <span class="status-badge status-{{ analysis.business_impact|lower }}">
+
+                {{ analysis.business_impact }}
+
+            </span>
+
+        </p>
+
+    </div>
+
+    <div class="summary-box"
+         style="background:#ffffff;
+                border:1px solid #e2e8f0;
+                border-radius:8px;
+                padding:16px;
+                margin-bottom:20px;">
+
+        <h3>
+            Affected Business Processes
+        </h3>
+
+        <ul>
+
+            {% for process in analysis.affected_processes %}
+
+            <li>
+
+                {{ process }}
+
+            </li>
+
+            {% else %}
+
+            <li>
+
+                No affected processes found.
+
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <div class="summary-box"
+     style="background:#ffffff;
+            border:1px solid #e2e8f0;
+            border-radius:8px;
+            padding:16px;
+            margin-bottom:20px;">
+
+	    <h3>
+		  Business Impact Details
+	    </h3>
+
+	    <div style="margin-top:15px;">
+
+		  <strong>
+			Affected Processes
+		  </strong>
+
+		  <ul>
+
+			{% for process in analysis.affected_processes %}
+
+			<li>{{ process }}</li>
+
+			{% endfor %}
+
+		  </ul>
+
+	    </div>
+
+	    <div style="margin-top:15px;">
+
+		  <strong>
+			Affected Owners
+		  </strong>
+
+		  <ul>
+
+			{% for owner in analysis.affected_owners %}
+
+			<li>{{ owner }}</li>
+
+			{% endfor %}
+
+		  </ul>
+
+	    </div>
+
+	    <div style="margin-top:15px;">
+
+		  <strong>
+			Affected Business Areas
+		  </strong>
+
+		  <ul>
+
+			{% for area in analysis.affected_areas %}
+
+			<li>{{ area }}</li>
+
+			{% endfor %}
+
+		  </ul>
+
+	    </div>
+
+	</div>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th style="width:10%; text-align: left;">
+
+                Level
+
+            </th>
+
+            <th style="width:30%; text-align: left;">
+
+                Source Object
+
+            </th>
+
+            <th style="width:30%; text-align: left;">
+
+                Relationship
+
+            </th>
+
+            <th style="width:30%; text-align: left;">
+
+                Target Object
+
+            </th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for dep in analysis.dependencies %}
+
+        <tr>
+
+            <td style="text-align: left;">
+
+                {{ dep.level }}
+
+            </td>
+
+            <td style="text-align: left;">
+
+                {{ dep.source_object }}
+
+            </td>
+
+            <td style="text-align: left;">
+
+                {{ dep.relationship_type }}
+
+            </td>
+
+            <td style="text-align: left;">
+
+                {{ dep.target_object }}
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+
+            <td colspan="4"
+                class="empty-cell"
+                style="text-align: center;">
+
+                No downstream impact dependencies found.
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

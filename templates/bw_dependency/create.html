@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Create BW Object
+    </title>
+
+    <link rel="stylesheet" href="/static/css/create.css">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <div class="form-header">
+
+        <h2>Create BW Object</h2>
+
+    </div>
+
+    <form method="post">
+
+        <div class="form-group">
+
+            <label for="bw_object_name">
+                BW Object Name
+            </label>
+
+            <input
+                type="text"
+                id="bw_object_name"
+                name="bw_object_name"
+                placeholder="Example: 0COSTCENTER"
+                required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="bw_object_type">
+                BW Object Type
+            </label>
+
+            <select id="bw_object_type" name="bw_object_type" required>
+
+                <option value="" disabled selected>
+                    Select Type
+                </option>
+
+                <option value="InfoObject">InfoObject</option>
+                <option value="ADSO">ADSO</option>
+                <option value="Composite Provider">Composite Provider</option>
+                <option value="InfoSource">InfoSource</option>
+                <option value="Transformation">Transformation</option>
+                <option value="DTP">DTP</option>
+                <option value="BW Query">BW Query</option>
+		    <option value="BW Query">BO Report</option>
+                <option value="Hierarchy">Hierarchy</option>
+                <option value="Process Chain">Process Chain</option>
+		    <option value="Key Figure">Business Process</option>
+                <option value="Characteristic">Characteristic</option>
+                <option value="Key Figure">Key Figure</option>
+		    <option value="Key Figure">Executive Reporting</option>
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="description">
+                Description
+            </label>
+
+            <textarea
+                id="description"
+                name="description"
+                rows="4"></textarea>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="owner">
+                Owner
+            </label>
+
+            <input
+                type="text"
+                id="owner"
+                name="owner"
+                placeholder="Finance BW Team">
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="criticality">
+                Criticality
+            </label>
+
+            <select id="criticality" name="criticality">
+
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+
+            </select>
+
+        </div>
+
+        <div class="button-group">
+
+            <a href="/bw-dependency" class="cancel-btn">
+
+                Cancel
+
+            </a>
+
+            <button type="submit"
+                    class="save-btn">
+
+                Save
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

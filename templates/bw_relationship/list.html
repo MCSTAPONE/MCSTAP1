@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        BW Relationship Manager
+    </title>
+
+    <link rel="stylesheet" href="/static/css/list.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header-row">
+
+        <h2>
+            BW Relationship Manager
+        </h2>
+
+        <div class="header-actions">
+
+            <a href="/dashboard" class="back-btn">
+                Dashboard
+            </a>
+
+            <a href="/bw_relationship/create" class="back-btn">
+                + Create Relationship
+            </a>
+
+        </div>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+		    <th style="width:80px;">
+			  ID
+		    </th>
+
+		    <th>
+			  Source Object
+		    </th>
+
+		    <th style="width:180px;">
+			  Relationship
+		    </th>
+
+		    <th>
+			  Target Object
+		    </th>
+
+		    <th style="width:130px;">
+			  Action
+		    </th>
+
+		</tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for item in relationships %}
+
+            <tr>
+
+		    <td style="text-align: left;">
+			  <strong>{{ item.id }}</strong>
+		    </td>
+
+		    <td style="text-align: left;">
+			  {{ item.source_object }}
+		    </td>
+
+		    <td style="text-align: left;">
+			  {{ item.relationship_type }}
+		    </td>
+
+		    <td style="text-align: left;">
+			  {{ item.target_object }}
+		    </td>
+
+		    <td>
+
+			  <a href="/bw_relationship/delete/{{ item.id }}"
+			     class="delete-btn"
+			     onclick="return confirm('Delete this relationship?');">
+
+				Delete
+
+			  </a>
+
+		    </td>
+
+		</tr>
+
+        {% else %}
+
+            <tr>
+
+                <td colspan="4"
+                    class="empty-cell"
+                    style="text-align: center;">
+
+                    No relationships found.
+
+                </td>
+
+            </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        BW Dependency Explorer
+    </title>
+
+    <link rel="stylesheet" href="/static/css/list.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header-row">
+
+        <h2>
+            BW Dependency Explorer
+        </h2>
+
+        <div class="header-actions">
+
+            <a href="/dashboard" class="back-btn">
+
+                Dashboard
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <form action="/bw_dependency_explorer" method="get">
+
+        <div class="form-group" style="display: flex; gap: 12px; align-items: center; margin-bottom: 20px;">
+
+            <label for="object_id">
+                Select BW Object:
+            </label>
+
+            <select id="object_id" name="object_id" required style="padding: 8px 12px; border-radius: 6px; border: 1px solid #cbd5e1;">
+
+                <option value="" disabled selected>
+                    Select Object
+                </option>
+
+                {% for obj in objects %}
+
+                <option
+                    value="{{ obj.id }}"
+                    {% if selected_object_id and selected_object_id|int == obj.id|int %}selected{% endif %}>
+
+                    {{ obj.bw_object_name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <button
+                type="submit"
+                class="create-btn">
+
+                Analyze
+
+            </button>
+
+        </div>
+
+    </form>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th style="width: 35%; text-align: left;">
+                Source Object
+            </th>
+
+            <th style="width: 30%; text-align: left;">
+                Relationship
+            </th>
+
+            <th style="width: 35%; text-align: left;">
+                Target Object
+            </th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for row in relationships %}
+
+        <tr>
+
+            <td style="text-align: left;">
+                {{ row.source_object }}
+            </td>
+
+            <td style="text-align: left;">
+                {{ row.relationship_type }}
+            </td>
+
+            <td style="text-align: left;">
+                {{ row.target_object }}
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+
+            <td colspan="3"
+                class="empty-cell"
+                style="text-align: center;">
+
+                No dependencies found.
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

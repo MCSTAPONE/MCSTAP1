@@ -351,3 +351,64 @@ class CoverageMatrixService:
             "open_high_risks": open_high_risks,
             "recommendation": recommendation
         }
+        
+    def get_risk_heatmap(self):
+
+        conn = get_connection()
+        cur = conn.cursor()
+
+        try:
+
+            cur.execute("""
+                SELECT
+                    strategy_id,
+                    business_process,
+                    risk_score,
+                    risk_level
+                FROM strategy_risk
+                ORDER BY risk_score DESC
+            """)
+
+            rows = cur.fetchall()
+
+        finally:
+
+            cur.close()
+            conn.close()
+
+        heatmap = []
+
+        for row in rows:
+
+            strategy_id = row[0]
+            process_name = row[1]
+            risk_score = row[2]
+            risk_level = row[3]
+
+            coverage = 0
+
+            if risk_level == "HIGH":
+
+                if coverage < 50:
+                    governance_status = "🔴 CRITICAL"
+                else:
+                    governance_status = "🟢 COVERED"
+
+            elif risk_level == "MEDIUM":
+
+                governance_status = "🟡 MONITOR"
+
+            else:
+
+                governance_status = "🟢 ACCEPTABLE"
+
+            heatmap.append({
+                "strategy_id": strategy_id,
+                "business_process": process_name,
+                "risk_score": risk_score,
+                "risk_level": risk_level,
+                "coverage": coverage,
+                "governance_status": governance_status
+            })
+
+        return heatmap

@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Create Business Process
+    </title>
+
+    <link rel="stylesheet" href="/static/css/create.css">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <div class="form-header">
+
+        <h2>
+            Create Business Process
+        </h2>
+
+    </div>
+
+    <form method="post">
+
+        <div class="form-group">
+
+            <label for="process_name">
+                Process Name
+            </label>
+
+            <input type="text"
+                   id="process_name"
+                   name="process_name"
+                   placeholder="e.g., Financial Month-End Closing"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="process_owner">
+                Process Owner
+            </label>
+
+            <input type="text"
+                   id="process_owner"
+                   name="process_owner"
+                   placeholder="e.g., John Doe"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="business_area">
+                Business Area
+            </label>
+
+            <input type="text"
+                   id="business_area"
+                   name="business_area"
+                   placeholder="e.g., Controlling / Finance"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="criticality">
+                Criticality
+            </label>
+
+            <select id="criticality" name="criticality">
+
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+
+            </select>
+
+        </div>
+
+        <div class="button-group">
+
+            <a href="/bw_business_process" class="cancel-btn">
+                Cancel
+            </a>
+
+            <button type="submit"
+                    class="save-btn">
+
+                Save
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

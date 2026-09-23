@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Create Process Mapping
+    </title>
+
+    <link rel="stylesheet" href="/static/css/create.css">
+
+</head>
+
+<body>
+
+<div class="form-container">
+
+    <div class="form-header">
+
+        <h2>
+            Create BW Process Mapping
+        </h2>
+
+    </div>
+
+    <form method="post">
+
+        <div class="form-group">
+
+            <label for="bw_object_id">
+                BW Object
+            </label>
+
+            <select id="bw_object_id"
+                    name="bw_object_id"
+                    required>
+
+                <option value="" disabled selected>
+                    Select BW Object
+                </option>
+
+                {% for obj in objects %}
+
+                <option value="{{ obj.id }}">
+
+                    {{ obj.bw_object_name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="process_id">
+                Business Process
+            </label>
+
+            <select id="process_id"
+                    name="process_id"
+                    required>
+
+                <option value="" disabled selected>
+                    Select Business Process
+                </option>
+
+                {% for process in processes %}
+
+                <option value="{{ process.id }}">
+
+                    {{ process.process_name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="impact_level">
+                Impact Level
+            </label>
+
+            <select id="impact_level" name="impact_level">
+
+                <option value="Low">Low</option>
+
+                <option value="Medium" selected>Medium</option>
+
+                <option value="High">High</option>
+
+                <option value="Critical">Critical</option>
+
+            </select>
+
+        </div>
+
+        <div class="button-group">
+
+            <a href="/bw_process_mapping" class="cancel-btn">
+
+                Cancel
+
+            </a>
+
+            <button type="submit"
+                    class="save-btn">
+
+                Save
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+
+</html>

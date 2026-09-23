@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        BW Process Mapping
+    </title>
+
+    <link rel="stylesheet"
+          href="/static/css/list.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header-row">
+
+        <h2>
+            BW Process Mapping
+        </h2>
+
+        <div class="header-actions">
+
+            <a href="/dashboard" class="back-btn">
+
+                Dashboard
+
+            </a>
+
+            <a href="/bw_process_mapping/create" class="create-btn">
+
+                + Create Mapping
+
+            </a>
+
+        </div>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+        <tr>
+
+            <th style="width: 10%; text-align: left;">
+                ID
+            </th>
+
+            <th style="width: 25%; text-align: left;">
+                BW Object
+            </th>
+
+            <th style="width: 25%; text-align: left;">
+                Business Process
+            </th>
+
+            <th style="width: 25%; text-align: left;">
+                Process Owner
+            </th>
+
+            <th style="width: 15%; text-align: left;">
+                Impact Level
+            </th>
+
+        </tr>
+
+        </thead>
+
+        <tbody>
+
+        {% for item in mappings %}
+
+        <tr>
+
+            <td style="text-align: left;">
+                <strong>{{ item.id }}</strong>
+            </td>
+
+            <td style="text-align: left;">
+                {{ item.bw_object_name }}
+            </td>
+
+            <td style="text-align: left;">
+                {{ item.process_name }}
+            </td>
+
+            <td style="text-align: left;">
+                {{ item.process_owner }}
+            </td>
+
+            <td style="text-align: left;">
+
+                <span class="status-badge status-{{ item.impact_level|lower }}">
+
+                    {{ item.impact_level }}
+
+                </span>
+
+            </td>
+
+        </tr>
+
+        {% else %}
+
+        <tr>
+
+            <td colspan="5"
+                class="empty-cell"
+                style="text-align: center;">
+
+                No mappings found.
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

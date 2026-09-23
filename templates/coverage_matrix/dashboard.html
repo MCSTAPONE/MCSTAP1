@@ -196,7 +196,7 @@
 
 	<div class="section-card">
 
-	    <h3>Risk Coverage Matrix</h3>
+	    <h3>Risk Governance Matrix</h3>
 
 	    <table>
 
@@ -208,6 +208,7 @@
 			    <th>Business Process</th>
 			    <th>Risk Score</th>
 			    <th>Risk Level</th>
+			    <th>Coverage</th>
 			    <th style="width: 110px; text-align: center;">Status</th>
 
 			</tr>
@@ -227,6 +228,8 @@
 			<td>{{ risk.risk_score }}</td>
 
 			<td>{{ risk.risk_level }}</td>
+			
+			<td>{{ risk.coverage|default(0) }}%</td>
 
 			<td class="text-center">{{ risk.coverage_status }}</td>
 
@@ -240,8 +243,6 @@
 
 	</div>
 	
-	<section class="section-card" aria-labelledby="readiness-title">
-
 	    <h2 id="readiness-title" class="section-title">
 		  Release Readiness Assessment
 	    </h2>
@@ -277,7 +278,7 @@
 		  </article>
 
 	    </div>
-
+	    
 	</section>
 
 </div>

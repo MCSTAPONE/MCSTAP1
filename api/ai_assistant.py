@@ -19,6 +19,18 @@ from services.ai_skills.process_dependencies import get_process_dependencies
 from services.ai_skills.history_service import get_recent_commands
 from services.ai_skills.e2e_processes import get_e2e_process
 from services.ai_skills.test_cases_builder import build_test_cases
+from services.ai_skills.bw_impact_skill import (analyze_bw_impact)
+from services.ai_skills.bw_dependency_skill import (show_bw_dependencies)
+from services.ai_skills.bw_business_impact_skill import (show_business_impact)
+from services.ai_skills.bw_risk_skill import (assess_bw_risk)
+from services.ai_skills.bw_change_advisor import (analyze_bw_change)
+from services.ai_skills.bo_report_dependency_skill import (find_reports_using_object)
+from services.ai_skills.bo_report_impact_skill import (analyze_report_impact)
+from services.ai_skills.bw_alert_skill import (show_bw_alerts)
+from services.ai_skills.bw_health_status_skill import (get_bw_health_status)
+from services.ai_skills.process_chain_monitor import (show_failed_process_chains)
+
+
 
 
 
@@ -58,6 +70,259 @@ def ai_assistant_ask(
     answer = "I could not understand the question."
 
     question_upper = question.upper()
+    
+    # ====================================================
+    # BW IMPACT ANALYSIS
+    # ====================================================
+
+    if question_upper.startswith(
+        "ANALYZE BW IMPACT FOR "
+    ):
+
+        bw_object = question[
+            len(
+                "ANALYZE BW IMPACT FOR "
+            ):
+        ].strip()
+
+        answer = analyze_bw_impact(
+            bw_object
+        )
+
+        return templates.TemplateResponse(
+            request=request,
+            name="ai_assistant.html",
+            context={
+                "answer": answer,
+                "history": get_recent_commands()
+            }
+        )
+        
+    # ====================================================
+    # BW DEPENDENCY CHAIN
+    # ====================================================
+
+    if question_upper.startswith(
+        "SHOW BW DEPENDENCIES FOR "
+    ):
+
+        bw_object = question[
+            len(
+                "SHOW BW DEPENDENCIES FOR "
+            ):
+        ].strip()
+
+        answer = show_bw_dependencies(
+            bw_object
+        )
+
+        return templates.TemplateResponse(
+            request=request,
+            name="ai_assistant.html",
+            context={
+                "answer": answer,
+                "history": get_recent_commands()
+            }
+        )
+        
+    # ====================================================
+    # BUSINESS IMPACT
+    # ====================================================
+
+    if question_upper.startswith(
+        "SHOW BUSINESS IMPACT FOR "
+    ):
+
+        bw_object = question[
+            len(
+                "SHOW BUSINESS IMPACT FOR "
+            ):
+        ].strip()
+
+        answer = show_business_impact(
+            bw_object
+        )
+
+        return templates.TemplateResponse(
+            request=request,
+            name="ai_assistant.html",
+            context={
+                "answer": answer,
+                "history": get_recent_commands()
+            }
+        )
+        
+    # ====================================================
+    # BW RISK ASSESSMENT
+    # ====================================================
+
+    if question_upper.startswith(
+        "ASSESS RISK FOR "
+    ):
+
+        bw_object = question[
+            len(
+                "ASSESS RISK FOR "
+            ):
+        ].strip()
+
+        answer = assess_bw_risk(
+            bw_object
+        )
+
+        return templates.TemplateResponse(
+            request=request,
+            name="ai_assistant.html",
+            context={
+                "answer": answer,
+                "history": get_recent_commands()
+            }
+        )  
+        
+    # ====================================================
+    # BW CHANGE ADVISOR
+    # ====================================================
+
+    if question_upper.startswith(
+        "ANALYZE BW CHANGE FOR "
+    ):
+
+        bw_object = question[
+            len(
+                "ANALYZE BW CHANGE FOR "
+            ):
+        ].strip()
+
+        answer = analyze_bw_change(
+            bw_object
+        )
+
+        return templates.TemplateResponse(
+            request=request,
+            name="ai_assistant.html",
+            context={
+                "answer": answer,
+                "history": get_recent_commands()
+            }
+        )
+        
+    # ====================================================
+    # BO REPORT DEPENDENCY
+    # ====================================================
+
+    if question_upper.startswith(
+        "WHICH REPORTS USE "
+    ):
+
+        bw_object = question[
+            len(
+                "WHICH REPORTS USE "
+            ):
+        ].strip()
+
+        answer = (
+            find_reports_using_object(
+                bw_object
+            )
+        )
+
+        return templates.TemplateResponse(
+            request=request,
+            name="ai_assistant.html",
+            context={
+                "answer": answer,
+                "history": get_recent_commands()
+            }
+        )
+        
+    # ====================================================
+    # BO REPORT IMPACT ANALYSIS
+    # ====================================================
+
+    if question_upper.startswith(
+        "WHICH REPORTS BREAK IF "
+    ) and question_upper.endswith(
+        " CHANGES"
+    ):
+
+        bw_object = question[
+            len(
+                "WHICH REPORTS BREAK IF "
+            ):
+        ]
+
+        bw_object = bw_object.replace(
+            " CHANGES",
+            ""
+        ).strip()
+
+        answer = (
+            analyze_report_impact(
+                bw_object
+            )
+        )
+
+        return templates.TemplateResponse(
+            request=request,
+            name="ai_assistant.html",
+            context={
+                "answer": answer,
+                "history": get_recent_commands()
+            }
+        )
+        
+    # ====================================================
+    # BW ALERTS
+    # ====================================================
+
+    if question_upper == "SHOW BW ALERTS":
+
+        answer = show_bw_alerts()
+
+        return templates.TemplateResponse(
+            request=request,
+            name="ai_assistant.html",
+            context={
+                "answer": answer,
+                "history": get_recent_commands()
+            }
+        )
+        
+    # ====================================================
+    # BW HEALTH STATUS
+    # ====================================================
+
+    if question_upper == "BW HEALTH STATUS":
+
+        answer = get_bw_health_status()
+
+        return templates.TemplateResponse(
+            request=request,
+            name="ai_assistant.html",
+            context={
+                "answer": answer,
+                "history": get_recent_commands()
+            }
+        )
+        
+    # ====================================================
+    # FAILED PROCESS CHAINS
+    # ====================================================
+
+    if question_upper == "SHOW FAILED PROCESS CHAINS":
+
+        answer = (
+            show_failed_process_chains()
+        )
+
+        return templates.TemplateResponse(
+            request=request,
+            name="ai_assistant.html",
+            context={
+                "answer": answer,
+                "history": get_recent_commands()
+            }
+        )                    
     
     conn = get_connection()
     cur = conn.cursor()

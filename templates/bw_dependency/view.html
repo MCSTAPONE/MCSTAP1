@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        BW Object Details
+    </title>
+
+    <link rel="stylesheet" href="/static/css/view.css">
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header-row">
+
+        <h2>
+            BW Object Details
+        </h2>
+
+        <a href="/bw-dependency" class="back-btn">
+
+            Back
+
+        </a>
+
+    </div>
+
+    <table class="detail-table">
+
+        <tr>
+            <th>ID</th>
+            <td>{{ item.id }}</td>
+        </tr>
+
+        <tr>
+            <th>BW Object Name</th>
+            <td>{{ item.bw_object_name }}</td>
+        </tr>
+
+        <tr>
+            <th>BW Object Type</th>
+            <td>{{ item.bw_object_type }}</td>
+        </tr>
+
+        <tr>
+            <th>Description</th>
+            <td>{{ item.description }}</td>
+        </tr>
+
+        <tr>
+            <th>Owner</th>
+            <td>{{ item.owner }}</td>
+        </tr>
+
+        <tr>
+            <th>Criticality</th>
+            <td>{{ item.criticality }}</td>
+        </tr>
+
+        <tr>
+            <th>Status</th>
+            <td>{{ item.status }}</td>
+        </tr>
+
+        <tr>
+            <th>Created By</th>
+            <td>{{ item.created_by }}</td>
+        </tr>
+
+        <tr>
+            <th>Created At</th>
+            <td>{{ item.created_at }}</td>
+        </tr>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>

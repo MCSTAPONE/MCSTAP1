@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BW Metadata Sync</title>
+    <link rel="stylesheet" href="/static/css/pm.css">
+</head>
+<body>
+    <div class="header">
+        BW Metadata Sync
+    </div>
+
+    <div class="table-container" style="margin:20px;">
+        <h2>BW InfoObject Sync</h2>
+
+        <form action="/bw_metadata_sync/run" method="post">
+            <button type="submit" class="back-btn">
+                Sync BW Metadata
+            </button>
+        </form>
+
+        {% if result %}
+        <br><br>
+        <div class="card">
+            <h3>Sync Result</h3>
+            <pre>
+Status   : {{ result.status }}
+Records  : {{ result.records }}
+Inserted : {{ result.inserted }}
+            </pre>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>

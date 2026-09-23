@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Process Strategy Mapping</title>
+
+    <link rel="stylesheet" href="/static/css/list.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header-row">
+
+        <h2>Process Strategy Mapping</h2>
+
+        <div class="header-actions">
+
+            <a href="/dashboard" class="back-btn">
+                Dashboard
+            </a>
+
+            <a href="/process-strategy/create" class="back-btn">
+                + Add Mapping
+            </a>
+
+        </div>
+
+    </div>
+
+    <table>
+
+        <thead>
+
+            <tr>
+                <th>Business Area</th>
+                <th>Business Process</th>
+                <th style="width:120px;">Strategy ID</th>
+                <th>Strategy Name</th>
+                <th style="width:120px; text-align:center;">Action</th>
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for mapping in mappings %}
+
+            <tr>
+
+                <td>{{ mapping[2] }}</td>
+
+                <td>
+                    <strong>{{ mapping[1] }}</strong>
+                </td>
+
+                <td>{{ mapping[3] }}</td>
+
+                <td>{{ mapping[4] }}</td>
+
+                <td style="text-align:center;">
+
+                    <a href="/process-strategy/delete/{{ mapping[0] }}">
+
+                        Delete
+
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+
+                <td colspan="5" class="empty-cell">
+
+                    No mappings found.
+                    Click "+ Add Mapping" to create one.
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+
+</html>
