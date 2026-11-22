@@ -8,24 +8,31 @@
     <div class="header">
         BW Metadata Sync
     </div>
-
     <div class="table-container" style="margin:20px;">
-        <h2>BW InfoObject Sync</h2>
-
+        <h2>BW Metadata Sync</h2>
         <form action="/bw_metadata_sync/run" method="post">
-            <button type="submit" class="back-btn">
+            <button
+                type="submit"
+                class="back-btn">
                 Sync BW Metadata
             </button>
         </form>
-
         {% if result %}
         <br><br>
         <div class="card">
-            <h3>Sync Result</h3>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                <h3 style="margin: 0;">Sync Result</h3>
+                <div class="header-actions">
+                    <a href="/dashboard" class="back-btn">
+                        Dashboard
+                    </a>
+                </div>
+            </div>
             <pre>
-Status   : {{ result.status }}
-Records  : {{ result.records }}
-Inserted : {{ result.inserted }}
+Status             : {{ result.status }}
+InfoObjects Found  : {{ result.infoobjects_found }}
+InfoObjects Synced : {{ result.infoobjects_synced }}
+RSRT Objects Synced: {{ result.rsrt_objects_synced }}
             </pre>
         </div>
         {% endif %}

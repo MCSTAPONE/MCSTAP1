@@ -36,13 +36,16 @@ from services.coverage_intelligence import get_coverage_dashboard
 from api.process_strategy import router as process_strategy_router
 from api.business_area_governance import router as business_area_governance_router
 from api.bw_dependency import router as bw_dependency_router
-from api.bw_relationship import router as bw_relationship_router
 from api.bw_dependency_explorer import router as bw_dependency_explorer_router
 from api.bw_impact_analysis import router as bw_impact_analysis_router
 from api.bw_business_process import router as bw_business_process_router
 from api.bw_process_mapping import router as bw_process_mapping_router
 from api.bw_metadata_sync import (router as bw_metadata_sync_router)
-
+from api.bw_infoobjects import (router as bw_infoobjects_router)
+from api.bw_queries import (router as bw_queries_router)
+from api.bw_relationships import (router as bw_relationships_router)
+from api.bw_physical_lineage import (router as bw_physical_lineage_router)
+from api.bw_repository_explorer import (router as bw_repository_explorer_router)
 
 
 
@@ -70,13 +73,16 @@ app.include_router(test_plan_router)
 app.include_router(coverage_matrix_router)
 app.include_router(process_strategy_router)
 app.include_router(bw_dependency_router)
-app.include_router(bw_relationship_router)
 app.include_router(bw_dependency_explorer_router)
 app.include_router(bw_impact_analysis_router)
 app.include_router(bw_business_process_router)
 app.include_router(bw_process_mapping_router)
 app.include_router(bw_metadata_sync_router)
-
+app.include_router(bw_infoobjects_router)
+app.include_router(bw_queries_router)
+app.include_router(bw_relationships_router)
+app.include_router(bw_physical_lineage_router)
+app.include_router(bw_repository_explorer_router)
 
 
 

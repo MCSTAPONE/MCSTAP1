@@ -2,6 +2,7 @@
 
 from sap.sap_client_BW import SAPClient
 from sap.sap_login_BW import SAPLogin
+from sap.sap_logout_BW import SAPLogoutBW
 
 from services.bw_extractors.infoobject_extractor import (
     BWInfoObjectExtractor
@@ -11,72 +12,120 @@ from services.bw_extractors.infoobject_repository_sync import (
     BWInfoObjectRepositorySync
 )
 
+from services.bw_rsrt_query_sync_service import (
+    RSRTQuerySyncService
+)
+
 
 class BWMetadataSyncService:
 
     @staticmethod
-    def sync_infoobjects():
+    def sync_metadata():
 
-        system_data = {
+        session = None
 
-            "sap_logon_entry":
-                "B4D - BW Razvoje",
+        try:
 
-            "client":
-                "400",
+            system_data = {
 
-            "language":
-                "EN",
+                "sap_logon_entry":
+                    "B4D - BW Razvoje",
 
-            "environment":
-                "BW",
+                "client":
+                    "400",
 
-            "sdc_name":
-                "BW"
-        }
+                "language":
+                    "EN",
 
-        client = SAPClient(
-            system_data
-        )
+                "environment":
+                    "BW",
 
-        session = (
-            client.attach_to_sap()
-        )
+                "sdc_name":
+                    "BW"
+            }
 
-        login = SAPLogin(
-            session,
-            system_data
-        )
+            client = SAPClient(
+                system_data
+            )
 
-        login.login()
+            session = (
+                client.attach_to_sap()
+            )
 
-        BWInfoObjectExtractor.open_rsdiobj(
-            session
-        )
+            login = SAPLogin(
+                session,
+                system_data
+            )
 
-        BWInfoObjectExtractor.execute_rsdiobj(
-            session
-        )
+            login.login()
 
-        infoobjects = (
-            BWInfoObjectExtractor
-            .extract_infoobjects(
+            #
+            # InfoObjects
+            #
+            BWInfoObjectExtractor.open_rsdiobj(
                 session
             )
-        )
 
-        inserted = (
-            BWInfoObjectRepositorySync
-            .sync(
-                infoobjects
+            BWInfoObjectExtractor.execute_rsdiobj(
+                session
             )
-        )
 
-        return {
+            infoobjects = (
+                BWInfoObjectExtractor
+                .extract_infoobjects(
+                    session
+                )
+            )
 
-            "inserted": inserted,
+            infoobject_count = (
+                BWInfoObjectRepositorySync
+                .sync(
+                    infoobjects
+                )
+            )
 
-            "records": len(infoobjects),
+            #
+            # RSRT Query Repository
+            #
+            rsrt_object_count = (
+                RSRTQuerySyncService
+                .sync(
+                    session
+                )
+            )
 
-            "status": "SUCCESS"
-        }
+            result = {
+
+                "status":
+                    "SUCCESS",
+
+                "infoobjects_found":
+                    len(
+                        infoobjects
+                    ),
+
+                "infoobjects_synced":
+                    infoobject_count,
+
+                "rsrt_objects_synced":
+                    rsrt_object_count
+            }
+
+            return result
+
+        finally:
+
+            if session:
+
+                try:
+
+                    SAPLogoutBW.logout(
+                        session
+                    )
+
+                except Exception as error:
+
+                    print(
+                        f"BW Logout Warning: "
+                        f"{error}"
+                    )

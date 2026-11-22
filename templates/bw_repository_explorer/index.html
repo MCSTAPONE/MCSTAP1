@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BW Repository Explorer</title>
+    <link rel="stylesheet" href="/static/css/pm.css">
+    <style>
+        .container { padding: 20px; }
+        .toolbar { margin-bottom: 20px; display: flex; gap: 10px; align-items: center; }
+        .search-input { padding: 8px; width: 400px; border: 1px solid #ccc; border-radius: 4px; }
+        .btn-refresh { padding: 8px 15px; cursor: pointer; }
+        .repo-table { width: 100%; border-collapse: collapse; background: white; }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        BW Repository Explorer
+    </header>
+
+    <main class="container">
+        <a href="/dashboard" class="back-btn">&larr; Dashboard</a>
+        
+        <h2>BW Repository Objects</h2>
+        <p>Total Objects: <span id="objectCount">{{ rows|length if rows else 0 }}</span></p>
+
+        <div class="toolbar">
+            <input 
+                type="text" 
+                id="searchInput" 
+                class="search-input" 
+                placeholder="Search repository..." 
+                aria-label="Search repository"
+            >
+            <button 
+                type="button" 
+                class="btn-refresh" 
+                onclick="location.reload();"
+            >
+                Refresh
+            </button>
+        </div>
+
+        <table border="1" cellpadding="5" cellspacing="0" class="repo-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Object Name</th>
+                    <th>Object Type</th>
+                    <th>SAP Icon</th>
+                    <th>Children</th>
+                    <th>Source System</th>
+                    <th>Last Classified</th>
+                </tr>
+            </thead>
+            <tbody id="repositoryTable">
+                {% for row in rows %}
+                <tr>
+                    <td>{{ row.id }}</td>
+                    <td>{{ row.object_name }}</td>
+                    <td>{{ row.object_type }}</td>
+                    <td>{{ row.icon_name }}</td>
+                    <td>{{ row.child_count }}</td>
+                    <td>{{ row.source_system }}</td>
+                    <td>{{ row.last_classified_at }}</td>
+                </tr>
+                {% else %}
+                <tr id="noDataRow">
+                    <td colspan="7" style="text-align: center;">No objects found.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </main>
+
+    <script>
+        document.getElementById("searchInput").addEventListener("keyup", function () {
+            const query = this.value.toLowerCase().trim();
+            const rows = document.querySelectorAll("#repositoryTable tr:not(#noDataRow)");
+            let visibleCount = 0;
+
+            rows.forEach(function (row) {
+                const text = row.innerText.toLowerCase();
+                const matches = text.includes(query);
+                row.style.display = matches ? "" : "none";
+                if (matches) visibleCount++;
+            });
+
+            // Dynamically update total objects count when searching
+            document.getElementById("objectCount").textContent = visibleCount;
+        });
+    </script>
+</body>
+</html>

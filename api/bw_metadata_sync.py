@@ -35,7 +35,7 @@ def run_bw_metadata_sync(
 
     result = (
         BWMetadataSyncService
-        .sync_infoobjects()
+        .sync_metadata()
     )
 
     return templates.TemplateResponse(
