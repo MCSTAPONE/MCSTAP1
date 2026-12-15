@@ -1,0 +1,11 @@
+fastapi>=0.115,<1
+uvicorn
+jinja2
+python-multipart
+psycopg2-binary
+python-dotenv
+pywin32; sys_platform == "win32"
+pyautogui
+allure-pytest
+pytest
+httpx

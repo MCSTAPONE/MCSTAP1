@@ -2,8 +2,10 @@
 
 from fastapi import APIRouter
 from fastapi import Request
+from fastapi.responses import RedirectResponse
 
 from api.database import get_connection
+from api.execution_source import execution_source
 from api.shared import templates
 
 router = APIRouter()
@@ -19,6 +21,9 @@ def execution_detail(
     cur = conn.cursor()
 
     try:
+        if execution_source(cur) != "execution_master":
+            return RedirectResponse(f"/reports/executions/{execution_id}")
+
 
         # ==========================================
         # EXECUTION MASTER

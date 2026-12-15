@@ -36,6 +36,7 @@ def impact_analysis(
         name="bw_impact_analysis/analysis.html",
         context={
             "objects": objects,
+            "selected_object_id": object_id,
             "analysis": analysis
         }
     )

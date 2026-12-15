@@ -6,13 +6,13 @@ from sap.sap_client import SAPClient
 from sap.sap_login import SAPLogin
 
 from fastapi import FastAPI, Request
-from fastapi.templating import Jinja2Templates
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse
 from fastapi import Form
 from fastapi.responses import RedirectResponse
 
 from api.database import get_connection
+from api.execution_source import execution_source
 from api.routes.sap import router as sap_router
 from api.routes.pm import router as pm_router
 from api.ai_assistant import router as ai_router
@@ -35,6 +35,7 @@ from services.script_executor import ScriptExecutor
 from services.coverage_intelligence import get_coverage_dashboard
 from api.process_strategy import router as process_strategy_router
 from api.business_area_governance import router as business_area_governance_router
+from api.bw_risk_assessment import router as bw_risk_assessment_router
 from api.bw_dependency import router as bw_dependency_router
 from api.bw_dependency_explorer import router as bw_dependency_explorer_router
 from api.bw_impact_analysis import router as bw_impact_analysis_router
@@ -72,6 +73,8 @@ app.include_router(test_strategy_router)
 app.include_router(test_plan_router)
 app.include_router(coverage_matrix_router)
 app.include_router(process_strategy_router)
+app.include_router(business_area_governance_router)
+app.include_router(bw_risk_assessment_router)
 app.include_router(bw_dependency_router)
 app.include_router(bw_dependency_explorer_router)
 app.include_router(bw_impact_analysis_router)
@@ -87,7 +90,6 @@ app.include_router(bw_repository_explorer_router)
 
 
 
-templates = Jinja2Templates(directory="templates")
 app.mount(
     "/static",
     StaticFiles(directory="static"),
@@ -100,6 +102,7 @@ app.mount(
     name="js"
 )
 
+os.makedirs("allure-report", exist_ok=True)
 app.mount(
     "/allure",
     StaticFiles(directory="allure-report"),
@@ -107,62 +110,29 @@ app.mount(
 )
 
 
-@app.get("/dashboard")
-def dashboard(request: Request):
-
+@app.get("/api/v1/dashboard")
+def dashboard_data():
     conn = get_connection()
     cur = conn.cursor()
 
     try:
 
-        cur.execute("""
-            SELECT COUNT(*)
-            FROM execution_master
+        source = execution_source(cur)
+        cur.execute(f"""
+            SELECT COUNT(*),
+                   COUNT(*) FILTER (WHERE execution_status = 'SUCCESS'),
+                   COUNT(*) FILTER (WHERE execution_status = 'FAILED'),
+                   COUNT(*) FILTER (WHERE execution_status = 'RUNNING'),
+                   COALESCE(ROUND(AVG(duration_seconds)), 0)
+            FROM {source}
         """)
-        total_executions = cur.fetchone()[0] or 0
-
-        cur.execute("""
-            SELECT COUNT(*)
-            FROM execution_master
-            WHERE execution_status = 'SUCCESS'
-        """)
-        success_count = cur.fetchone()[0] or 0
-
-        cur.execute("""
-            SELECT COUNT(*)
-            FROM execution_master
-            WHERE execution_status = 'FAILED'
-        """)
-        failed_count = cur.fetchone()[0] or 0
-
-        cur.execute("""
-            SELECT COUNT(*)
-            FROM execution_master
-            WHERE execution_status = 'RUNNING'
-        """)
-        running_count = cur.fetchone()[0] or 0
-
-        cur.execute("""
-            SELECT
-                COALESCE(
-                    ROUND(AVG(duration_seconds)),
-                    0
-                )
-            FROM execution_master
-        """)
-        avg_runtime = cur.fetchone()[0] or 0
-
-        cur.execute("""
-            SELECT
-                execution_id,
-                test_case_id,
-                execution_status,
-                duration_seconds
-            FROM execution_master
+        total_executions, success_count, failed_count, running_count, avg_runtime = cur.fetchone()
+        cur.execute(f"""
+            SELECT execution_id, test_case_id, execution_status, duration_seconds
+            FROM {source}
             ORDER BY execution_id DESC
             LIMIT 1
         """)
-
         latest_execution = cur.fetchone()
 
     finally:
@@ -170,21 +140,25 @@ def dashboard(request: Request):
         cur.close()
         conn.close()
 
+    return {
+        "total_executions": total_executions,
+        "success_count": success_count,
+        "failed_count": failed_count,
+        "running_count": running_count,
+        "avg_runtime": avg_runtime,
+        "latest_execution": latest_execution,
+    }
+
+
+@app.get("/dashboard")
+def dashboard(request: Request):
     return templates.TemplateResponse(
         request=request,
         name="dashboard.html",
-        context={
-            "title": "MC STAP 1",
-            "total_executions": total_executions,
-            "success_count": success_count,
-            "failed_count": failed_count,
-            "running_count": running_count,
-            "avg_runtime": avg_runtime,
-            "latest_execution": latest_execution
-        }
+        context={"title": "MC STAP 1", **dashboard_data()},
     )
-    
-    
+
+
 @app.get("/")
 def home():
 
