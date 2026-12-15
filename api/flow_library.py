@@ -64,6 +64,7 @@ def flow_library(
         name="flow_library.html",
         context={
             "flows": flows,
+            "search": request.query_params.get("search", ""),
             "selected_module": module
         }
     )

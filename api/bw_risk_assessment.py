@@ -4,6 +4,7 @@ from fastapi import APIRouter
 from fastapi import Request
 
 from api.shared import templates
+from services.bw_impact_analysis_service import BWImpactAnalysisService
 
 from services.bw_risk_assessment_service import (
     BWRiskAssessmentService
@@ -19,7 +20,7 @@ def bw_risk_assessment(
 ):
 
     objects = (
-        BWRiskAssessmentService
+        BWImpactAnalysisService
         .get_objects()
     )
 
@@ -37,6 +38,7 @@ def bw_risk_assessment(
         name="bw_risk_assessment/analysis.html",
         context={
             "objects": objects,
+            "selected_object_id": object_id,
             "assessment": assessment
         }
     )

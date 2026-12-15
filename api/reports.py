@@ -22,11 +22,8 @@ def reports_home(
     )
 
 
-@router.get("/reports/executions")
-def execution_reports(
-    request: Request
-):
-
+@router.get("/api/v1/reports/executions")
+def execution_rows():
     conn = get_connection()
     cur = conn.cursor()
 
@@ -76,6 +73,12 @@ def execution_reports(
         cur.close()
         conn.close()
 
+    return rows
+
+
+@router.get("/reports/executions")
+def execution_reports(request: Request):
+    rows = execution_rows()
     return templates.TemplateResponse(
         request=request,
         name="execution_reports.html",

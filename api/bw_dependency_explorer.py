@@ -37,6 +37,7 @@ def explorer(
         name="bw_dependency_explorer/explorer.html",
         context={
             "objects": objects,
+            "selected_object_id": object_id,
             "relationships": relationships,
             "selected_object": object_id
         }
