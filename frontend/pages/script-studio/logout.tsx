@@ -4,7 +4,6 @@ export default function Page() {
     <>
       <Head>
         <title>Logout Template</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">Logout Template</div>
       <a href="/script-studio" className="back-btn">

@@ -4,7 +4,6 @@ export default function Page() {
     <>
       <Head>
         <title>Transaction Template</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">Transaction Template</div>
       <a href="/script-studio" className="back-btn">

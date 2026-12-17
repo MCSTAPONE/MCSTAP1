@@ -15,7 +15,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>BW Metadata Sync</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">BW Metadata Sync</div>
       <div className="table-container" style={{ margin: "20px" }}>

@@ -17,7 +17,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Edit Test Case</title>
-        <link rel="stylesheet" href="/static/css/edit_test_cases.css" />
       </Head>
       <div className="container">
         <div className="top-nav">

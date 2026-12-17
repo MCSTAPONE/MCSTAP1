@@ -1,3 +1,4 @@
+import DataTable from "../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../lib/pageData";
@@ -15,7 +16,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>BW Impact Analysis</title>
-        <link rel="stylesheet" href="/static/css/list.css" />
       </Head>
       <div className="container">
         <div className="header-row">
@@ -69,7 +69,7 @@ export default function Page({ data, errorMessage }: PageProps) {
             <div
               className="summary-box"
               style={{
-                background: "#ffffff",
+                background: "var(--surface)",
                 border: "1px solid #e2e8f0",
                 borderRadius: "8px",
                 padding: "16px",
@@ -102,7 +102,7 @@ export default function Page({ data, errorMessage }: PageProps) {
             <div
               className="summary-box"
               style={{
-                background: "#ffffff",
+                background: "var(--surface)",
                 border: "1px solid #e2e8f0",
                 borderRadius: "8px",
                 padding: "16px",
@@ -125,7 +125,7 @@ export default function Page({ data, errorMessage }: PageProps) {
             <div
               className="summary-box"
               style={{
-                background: "#ffffff",
+                background: "var(--surface)",
                 border: "1px solid #e2e8f0",
                 borderRadius: "8px",
                 padding: "16px",
@@ -152,7 +152,7 @@ export default function Page({ data, errorMessage }: PageProps) {
             <div
               className="summary-box"
               style={{
-                background: "#ffffff",
+                background: "var(--surface)",
                 border: "1px solid #e2e8f0",
                 borderRadius: "8px",
                 padding: "16px",
@@ -203,7 +203,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 </ul>
               </div>
             </div>
-            <table>
+            <DataTable>
               <thead>
                 <tr>
                   <th style={{ width: "10%", textAlign: "left" }}>Level</th>
@@ -252,7 +252,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                   </>
                 )}
               </tbody>
-            </table>
+            </DataTable>
           </>
         ) : null}
       </div>

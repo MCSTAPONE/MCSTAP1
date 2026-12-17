@@ -1,3 +1,4 @@
+import DataTable from "../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../lib/pageData";
@@ -15,11 +16,10 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Repository Assets</title>
-        <link rel="stylesheet" href="/static/css/repository.css" />
       </Head>
       <div className="container">
         <h2>Repository Assets</h2>
-        <table>
+        <DataTable>
           <thead>
             <tr>
               <th>ID</th>
@@ -56,7 +56,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 ))
               : null}
           </tbody>
-        </table>
+        </DataTable>
       </div>
     </>
   );

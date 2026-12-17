@@ -1,3 +1,4 @@
+import DataTable from "../ui/DataTable";
 import Head from "next/head";
 import { Fragment, useState } from "react";
 import { pageData, type PageProps } from "../lib/pageData";
@@ -23,7 +24,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>BW Repository Explorer</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <header className="header">BW Repository Explorer</header>
       <main className="container">
@@ -51,7 +51,8 @@ export default function Page({ data, errorMessage }: PageProps) {
             Refresh
           </button>
         </div>
-        <table
+        <DataTable
+          searchable={false}
           border={1}
           cellPadding="5"
           cellSpacing="0"
@@ -93,7 +94,7 @@ export default function Page({ data, errorMessage }: PageProps) {
               </>
             )}
           </tbody>
-        </table>
+        </DataTable>
       </main>
     </>
   );

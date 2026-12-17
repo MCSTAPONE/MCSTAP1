@@ -15,7 +15,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Edit Flow</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">
         <h1>Edit Flow</h1>

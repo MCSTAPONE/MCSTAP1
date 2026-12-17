@@ -1,3 +1,6 @@
+import DeleteLink from "../ui/DeleteLink";
+import { Eye, Pencil, Trash2, Play } from "lucide-react";
+import DataTable from "../ui/DataTable";
 import Head from "next/head";
 import { Fragment, useState } from "react";
 import { pageData, type PageProps } from "../lib/pageData";
@@ -25,7 +28,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Test Case Management | MC STAP</title>
-        <link rel="stylesheet" href="/static/css/test_cases.css" />
       </Head>
       <div className="header">
         <h1>Test Case Management</h1>
@@ -34,7 +36,7 @@ export default function Page({ data, errorMessage }: PageProps) {
         </a>
       </div>
       <div className="main-container">
-        <div className="card">
+        <div className="card" id="new-case">
           <h2 className="card-title">Create New Test Case</h2>
           <form action="/test-cases/save" method="POST">
             <div className="form-grid">
@@ -168,7 +170,7 @@ export default function Page({ data, errorMessage }: PageProps) {
             </select>
           </div>
           <div className="table-responsive">
-            <table className="test-table">
+            <DataTable searchable={false} className="test-table">
               <thead>
                 <tr>
                   <th>Test Case ID</th>
@@ -252,30 +254,22 @@ export default function Page({ data, errorMessage }: PageProps) {
                               className="action-icon"
                               title="View"
                             >
-                              👁️
+                              <Eye />
                             </a>
                             <a
                               href={"/test-cases/edit/" + row?.[1]}
                               className="action-icon"
                               title="Edit"
                             >
-                              ✏️
+                              <Pencil />
                             </a>
-                            <a
+                            <DeleteLink
                               href={"/test-cases/delete/" + row?.[1]}
                               className="action-icon"
                               title="Delete"
-                              onClick={(e) => {
-                                if (
-                                  !window.confirm(
-                                    "Are you sure you want to delete this test case?",
-                                  )
-                                )
-                                  e.preventDefault();
-                              }}
                             >
-                              🗑️
-                            </a>
+                              <Trash2 />
+                            </DeleteLink>
                             <form
                               action={
                                 "/test-cases/" + row?.[0] + "/execute-result"
@@ -287,15 +281,9 @@ export default function Page({ data, errorMessage }: PageProps) {
                                 type="submit"
                                 className="action-icon"
                                 title="Execute"
-                                style={{
-                                  border: "none",
-                                  background: "none",
-                                  cursor: "pointer",
-                                  padding: "0",
-                                }}
                                 disabled={!row?.[6]}
                               >
-                                ▶️
+                                <Play />
                               </button>
                             </form>
                           </td>
@@ -304,7 +292,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                     ))
                   : null}
               </tbody>
-            </table>
+            </DataTable>
           </div>
         </div>
       </div>

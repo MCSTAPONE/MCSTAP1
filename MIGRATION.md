@@ -12,15 +12,15 @@ npm.cmd --prefix frontend run build
 .\start-local.ps1
 ```
 
-Open http://127.0.0.1:3000/dashboard. Stop the launcher with Ctrl+C. Rebuild after frontend changes. Tests need ports 8000, 18282 and 18283 free. The optional browser test uses installed Google Chrome and the Playwright Python package. Use the default backend URL for tests. Next.js resolves rewrite destinations at build time, so set FASTAPI_URL consistently at build and runtime if launching the servers manually.
+Open http://127.0.0.1:3000/login. The local username and initial password are both `admin`. Set `MCSTAP_ADMIN_PASSWORD` in the launcher environment to change the password before startup. Sessions expire after eight hours, sign-out or backend restart. Keep this single-worker configuration on loopback. Stop the launcher with Ctrl+C. Rebuild after frontend changes. Tests need ports 8000, 18282 and 18283 free. The optional browser test uses installed Google Chrome and the Playwright Python package. Use the default backend URL for tests. Next.js resolves rewrite destinations at build time, so set FASTAPI_URL consistently at build and runtime if launching the servers manually.
 
 ## Routing
 
-The six original Next.js screens live in frontend/app. The remaining 60 pages live in frontend/pages. These include two POST-only result screens and the Script Studio recorder connection check. All 65 FastAPI paths that render templates have native Next.js counterparts. The recorder screen uses the existing SAP session check. It does not implement recording of GUI actions.
+The login screen and six original Next.js screens live in frontend/app. The remaining 60 pages live in frontend/pages. These include two POST-only result screens and the Script Studio recorder connection check. All 66 FastAPI paths that render templates have native Next.js counterparts. The recorder screen uses the existing SAP session check. It does not implement recording of GUI actions.
 
 Dynamic Pages Router screens use frontend/lib/pageData.ts to request JSON with the Accept header application/vnd.mcstap.page+json. FastAPI returns page values before Jinja rendering. Form submissions use the same path, form fields and redirect targets as the original handlers. Unmatched paths, including static assets and API operations, pass through to FastAPI. Keep the case of /Coverage for the dashboard and /coverage for the JSON endpoint.
 
-The backend still serves existing Jinja templates on port 8000 for comparison. Script Studio transaction and logout information and BW risk assessment had no source templates, so use port 3000 for those pages. Business area governance and BW risk assessment now have registered routers. The dashboard menu links /login, /logout, /license, /upgrade and /about have no corresponding application handlers. The migration does not add account management or licensing.
+The backend still serves existing Jinja templates on port 8000 for comparison. Script Studio transaction and logout information and BW risk assessment had no source templates, so use port 3000 for those pages. Business area governance and BW risk assessment now have registered routers. Sign-in and sign-out use POST /auth/login and /auth/logout. The health endpoint remains publicly accessible.
 
 ## Data and verification
 

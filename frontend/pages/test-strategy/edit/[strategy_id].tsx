@@ -1,3 +1,5 @@
+import DeleteLink from "../../../ui/DeleteLink";
+import DataTable from "../../../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../../../lib/pageData";
@@ -15,7 +17,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Test Strategy Workbench</title>
-        <link rel="stylesheet" href="/static/css/edit.css" />
       </Head>
       <div className="container">
         <div className="section-card">
@@ -170,7 +171,7 @@ export default function Page({ data, errorMessage }: PageProps) {
               </button>
             </div>
           </form>
-          <table className="objectives-table">
+          <DataTable className="objectives-table">
             <thead>
               <tr>
                 <th style={{ width: "80px" }}>ID</th>
@@ -190,12 +191,12 @@ export default function Page({ data, errorMessage }: PageProps) {
                       </td>
                       <td>{obj?.[2]}</td>
                       <td style={{ textAlign: "center" }}>
-                        <a
+                        <DeleteLink
                           href={"/test-strategy/objective/delete/" + obj?.[0]}
                           className="delete-btn"
                         >
                           Delete
-                        </a>
+                        </DeleteLink>
                       </td>
                     </tr>
                   </Fragment>
@@ -210,7 +211,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 </>
               )}
             </tbody>
-          </table>
+          </DataTable>
         </div>
         <div className="section-card">
           <h2 className="section-title">Test Scope</h2>
@@ -249,7 +250,7 @@ export default function Page({ data, errorMessage }: PageProps) {
               </button>
             </div>
           </form>
-          <table className="objectives-table">
+          <DataTable className="objectives-table">
             <thead>
               <tr>
                 <th style={{ width: "80px" }}>ID</th>
@@ -280,12 +281,12 @@ export default function Page({ data, errorMessage }: PageProps) {
                         <strong>{scope?.[2]}</strong>
                       </td>
                       <td style={{ textAlign: "center" }}>
-                        <a
+                        <DeleteLink
                           href={"/test-strategy/scope/delete/" + scope?.[0]}
                           className="delete-btn"
                         >
                           Delete
-                        </a>
+                        </DeleteLink>
                       </td>
                     </tr>
                   </Fragment>
@@ -300,7 +301,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 </>
               )}
             </tbody>
-          </table>
+          </DataTable>
         </div>
         <div className="section-card">
           <h2 className="section-title">Risk Assessment</h2>
@@ -354,7 +355,7 @@ export default function Page({ data, errorMessage }: PageProps) {
               </button>
             </div>
           </form>
-          <table className="objectives-table">
+          <DataTable className="objectives-table">
             <thead>
               <tr>
                 <th style={{ width: "60px" }}>ID</th>
@@ -388,12 +389,12 @@ export default function Page({ data, errorMessage }: PageProps) {
                       </td>
                       <td style={{ textAlign: "center" }}>{risk?.[5]}</td>
                       <td style={{ textAlign: "center" }}>
-                        <a
+                        <DeleteLink
                           href={"/test-strategy/risk/delete/" + risk?.[0]}
                           className="delete-btn"
                         >
                           Delete
-                        </a>
+                        </DeleteLink>
                       </td>
                     </tr>
                   </Fragment>
@@ -408,7 +409,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 </>
               )}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       </div>
     </>

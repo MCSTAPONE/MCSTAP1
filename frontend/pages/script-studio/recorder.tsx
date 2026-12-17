@@ -21,7 +21,6 @@ export default function Page() {
     <>
       <Head>
         <title>SAP Recorder</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">SAP Recorder</div>
       <a href="/script-studio" className="back-btn">

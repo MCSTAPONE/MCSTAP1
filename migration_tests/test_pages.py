@@ -14,17 +14,23 @@ from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from api.shared import templates
+from api.auth import install_auth
 
 fixture_api = FastAPI()
+install_auth(fixture_api)
+password = os.getenv("MCSTAP_ADMIN_PASSWORD") or "admin"
 fixture_api.mount("/static", StaticFiles(directory="static"))
 fixture_api.mount("/js", StaticFiles(directory="js"))
 pages = sorted("/" + re.sub(r"\[[^]]+\]", "7", path.relative_to("frontend/pages").as_posix()[:-4])
-               for path in Path("frontend/pages").rglob("*.tsx"))
+               for path in Path("frontend/pages").rglob("*.tsx") if not path.name.startswith("_"))
 post_only = {"/bw_metadata_sync/run", "/test-cases/7/execute-result"}
 
 
 @fixture_api.api_route("/{path:path}", methods=["GET", "POST", "PUT", "DELETE"])
 async def page_fixture(path: str, request: Request):
+    if path == "api/v1/dashboard":
+        return {"total_executions": 96, "success_count": 84, "failed_count": 9, "running_count": 3,
+                "avg_runtime": 52, "latest_execution": [7, "TC007", "SUCCESS", 42]}
     if path == "script-studio/flow-steps/7":
         return [{"sequence_no": 1, "transaction_code": "TEST", "description": "Sample step"}]
     if path == "script-studio/analyze":
@@ -92,11 +98,12 @@ def site():
             for _ in range(100):
                 assert process.poll() is None
                 try:
-                    if client.get("/sdc").status_code == 200:
+                    if client.get("/login").status_code == 200:
                         break
                 except httpx.ConnectError:
                     pass
                 time.sleep(.1)
+            assert client.post("/auth/login", data={"username":"admin","password":password}).status_code == 303
             yield client
     finally:
         process.terminate()
@@ -131,6 +138,31 @@ def test_browser(site):
         tab.set_default_timeout(6000)
         tab.route("**/*", lambda route: route.continue_() if route.request.url.startswith(str(site.base_url)) else route.abort())
         tab.on("pageerror", lambda error: errors.append((tab.url, str(error)[:150])))
+        tab.goto("/dashboard")
+        tab.wait_for_url("**/login")
+        tab.fill("#username", "admin")
+        tab.fill("#password", "wrong")
+        tab.click('button[type="submit"]')
+        tab.wait_for_selector(".signin [role=alert]")
+        tab.fill("#username", "admin")
+        tab.fill("#password", password)
+        tab.click('button[type="submit"]')
+        tab.wait_for_url("**/dashboard")
+        tab.wait_for_selector('[data-ready="true"]')
+        tab.locator(".distribution button").first.click()
+        assert tab.locator(".ring strong").inner_text() == "12"
+        tab.get_by_role("button", name="Toggle theme").click()
+        tab.keyboard.press("Control+k")
+        tab.fill("dialog input", "test strategy")
+        tab.press("dialog input", "Enter")
+        tab.wait_for_url("**/test-strategy")
+        tab.wait_for_selector(".studio.night")
+        tab.fill(".table-tools input", "unmatched")
+        tab.get_by_text("No matching rows").wait_for()
+        tab.get_by_role("button", name="Toggle theme").click()
+        tab.get_by_role("button", name="Toggle sidebar").click()
+        tab.wait_for_selector(".studio.compact")
+        tab.get_by_role("button", name="Toggle sidebar").click()
         for path in pages:
             if path in post_only:
                 continue
@@ -139,6 +171,8 @@ def test_browser(site):
             if path == "/test-cases":
                 tab.fill("#searchInput", "Sales")
                 tab.wait_for_function("document.querySelectorAll('#testCaseTable tr').length === 1")
+                tab.click('button[title="Delete"]')
+                tab.get_by_role("button", name="Cancel").click()
                 tab.click('button[title="Execute"]')
                 tab.get_by_text("107", exact=False).first.wait_for()
             if path == "/script-studio/builder":
@@ -163,6 +197,21 @@ def test_browser(site):
                 assert tab.inner_text("pre") == "Question from browser"
             if path == "/test-strategy/edit/7":
                 assert tab.input_value("#status") == "APPROVED"
+        tab.set_viewport_size({"width": 390, "height": 844})
+        for path in ["/dashboard", *pages]:
+            if path in post_only:
+                continue
+            tab.goto(path)
+            tab.wait_for_selector('[data-ready="true"]')
+            if tab.evaluate("document.documentElement.scrollWidth>window.innerWidth+1"):
+                errors.append((path, "Horizontal mobile overflow"))
+        tab.get_by_role("button", name="Open navigation").click()
+        tab.locator("nav a").first.wait_for()
+        tab.keyboard.press("Escape")
+        tab.get_by_role("button", name="Sign out").click()
+        tab.wait_for_url("**/login")
+        tab.goto("/test-cases")
+        tab.wait_for_url("**/login")
         browser.close()
     assert not errors, errors
 

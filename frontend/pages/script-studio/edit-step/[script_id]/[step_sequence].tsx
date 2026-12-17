@@ -17,7 +17,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Edit Step</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">Edit Step</div>
       <a href={"/script-studio/script/" + script_id} className="back-btn">

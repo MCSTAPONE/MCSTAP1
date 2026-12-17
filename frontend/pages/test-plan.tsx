@@ -1,3 +1,5 @@
+import DeleteLink from "../ui/DeleteLink";
+import DataTable from "../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../lib/pageData";
@@ -15,7 +17,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Test Plan Management</title>
-        <link rel="stylesheet" href="/static/css/list.css" />
       </Head>
       <div className="container">
         <div className="header-row">
@@ -29,7 +30,7 @@ export default function Page({ data, errorMessage }: PageProps) {
             </a>
           </div>
         </div>
-        <table>
+        <DataTable>
           <thead>
             <tr>
               <th style={{ width: "90px" }}>Plan ID</th>
@@ -71,12 +72,12 @@ export default function Page({ data, errorMessage }: PageProps) {
                       >
                         Edit
                       </a>
-                      <a
+                      <DeleteLink
                         href={"/test-plan/delete/" + plan?.[0]}
                         className="delete-btn"
                       >
                         Delete
-                      </a>
+                      </DeleteLink>
                     </td>
                   </tr>
                 </Fragment>
@@ -91,7 +92,7 @@ export default function Page({ data, errorMessage }: PageProps) {
               </>
             )}
           </tbody>
-        </table>
+        </DataTable>
       </div>
     </>
   );

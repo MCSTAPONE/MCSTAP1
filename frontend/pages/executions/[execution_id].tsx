@@ -1,3 +1,4 @@
+import DataTable from "../../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../../lib/pageData";
@@ -15,7 +16,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Execution Details</title>
-        <link rel="stylesheet" href="/static/css/execution_detail.css" />
       </Head>
       <div className="box">
         <h2>Execution Details</h2>
@@ -53,7 +53,7 @@ export default function Page({ data, errorMessage }: PageProps) {
       </div>
       <div className="box">
         <h2>Asset Execution Details</h2>
-        <table>
+        <DataTable>
           <thead>
             <tr>
               <th>Sequence</th>
@@ -96,7 +96,7 @@ export default function Page({ data, errorMessage }: PageProps) {
               </>
             )}
           </tbody>
-        </table>
+        </DataTable>
       </div>
     </>
   );

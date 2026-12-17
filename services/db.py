@@ -1,8 +1,8 @@
-import psycopg2
+from database.local_postgres import connect_local
 
 
 def get_connection():
-    return psycopg2.connect(
+    return connect_local(
         host="localhost",
         database="sap_automation",
         user="postgres",

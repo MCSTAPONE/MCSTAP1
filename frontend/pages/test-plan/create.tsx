@@ -15,7 +15,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Create Test Plan</title>
-        <link rel="stylesheet" href="/static/css/create.css" />
       </Head>
       <div className="container">
         <div className="section-card">

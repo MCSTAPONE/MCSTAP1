@@ -1,3 +1,4 @@
+import DeleteLink from "../ui/DeleteLink";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../lib/pageData";
@@ -18,7 +19,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Flow Library | MC STAP</title>
-        <link rel="stylesheet" href="/static/css/flow_library.css" />
       </Head>
       <div className="header">
         <h1>Flow Library</h1>
@@ -91,20 +91,12 @@ export default function Page({ data, errorMessage }: PageProps) {
                       >
                         Edit
                       </a>
-                      <a
+                      <DeleteLink
                         href={"/flow-library/delete/" + flow?.[0]}
                         className="btn-danger"
-                        onClick={(e) => {
-                          if (
-                            !window.confirm(
-                              "Are you sure you want to delete this flow?",
-                            )
-                          )
-                            e.preventDefault();
-                        }}
                       >
                         Delete
-                      </a>
+                      </DeleteLink>
                     </div>
                   </div>
                 </div>
@@ -118,7 +110,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                   textAlign: "center",
                   padding: "40px",
                   color: "var(--text-muted)",
-                  background: "white",
+                  background: "var(--surface)",
                   borderRadius: "8px",
                 }}
               >

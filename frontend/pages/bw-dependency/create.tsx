@@ -8,7 +8,6 @@ export default function Page({ errorMessage }: PageProps) {
     <>
       <Head>
         <title>Create BW Object</title>
-        <link rel="stylesheet" href="/static/css/create.css" />
       </Head>
       <div className="form-container">
         <div className="form-header">

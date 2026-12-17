@@ -1,3 +1,4 @@
+import DeleteLink from "../../ui/DeleteLink";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../../lib/pageData";
@@ -15,7 +16,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Flow Details</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">
         <h1>Flow Details</h1>
@@ -90,16 +90,12 @@ export default function Page({ data, errorMessage }: PageProps) {
                           >
                             ✏️ Edit
                           </a>
-                          <a
+                          <DeleteLink
                             href={"/flow-step/delete/" + step?.[0]}
                             className="back-btn"
-                            onClick={(e) => {
-                              if (!window.confirm("Delete this step?"))
-                                e.preventDefault();
-                            }}
                           >
                             🗑 Delete
-                          </a>
+                          </DeleteLink>
                         </div>
                       </div>
                       <br />

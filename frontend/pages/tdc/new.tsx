@@ -8,7 +8,6 @@ export default function Page({ errorMessage }: PageProps) {
     <>
       <Head>
         <title>Create TDC</title>
-        <link rel="stylesheet" href="/static/css/tdc.css" />
       </Head>
       <div className="container">
         <h2>Create Test Data Container</h2>

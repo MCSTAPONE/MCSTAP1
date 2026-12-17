@@ -1,3 +1,4 @@
+import DataTable from "../../../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../../../lib/pageData";
@@ -17,7 +18,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Execution Evidence Detail | MC STAP</title>
-        <link rel="stylesheet" href="/static/css/execution_report_detail.css" />
       </Head>
       <div className="page-header">
         <div className="page-title">Execution Evidence Detail</div>
@@ -124,7 +124,7 @@ export default function Page({ data, errorMessage }: PageProps) {
           </div>
           <div className="card">
             <h2>Asset Execution Results</h2>
-            <table>
+            <DataTable>
               <thead>
                 <tr>
                   <th>Sequence</th>
@@ -165,7 +165,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                     )
                   : null}
               </tbody>
-            </table>
+            </DataTable>
           </div>
           <div className="card">
             <h2>Runtime Context</h2>

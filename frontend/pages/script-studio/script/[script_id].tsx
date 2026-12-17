@@ -1,3 +1,5 @@
+import DeleteLink from "../../../ui/DeleteLink";
+import DataTable from "../../../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../../../lib/pageData";
@@ -15,7 +17,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Script Steps</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">Script Steps Builder</div>
       <a href="/script-studio/library" className="back-btn">
@@ -60,7 +61,7 @@ export default function Page({ data, errorMessage }: PageProps) {
       </div>
       <div className="table-container">
         <h2>Existing Steps</h2>
-        <table className="test-table">
+        <DataTable className="test-table">
           <thead>
             <tr>
               <th>Seq</th>
@@ -93,7 +94,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                           ✏️ Edit
                         </a>
                         |
-                        <a
+                        <DeleteLink
                           href={
                             "/script-studio/delete-step/" +
                             script_id +
@@ -102,24 +103,16 @@ export default function Page({ data, errorMessage }: PageProps) {
                           }
                           className="action-icon"
                           title="Delete"
-                          onClick={(e) => {
-                            if (
-                              !window.confirm(
-                                "Are you sure you want to delete this step?",
-                              )
-                            )
-                              e.preventDefault();
-                          }}
                         >
-                          🗑️ Delete
-                        </a>
+                          Delete
+                        </DeleteLink>
                       </td>
                     </tr>
                   </Fragment>
                 ))
               : null}
           </tbody>
-        </table>
+        </DataTable>
       </div>
     </>
   );

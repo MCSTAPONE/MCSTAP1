@@ -1,3 +1,4 @@
+import DataTable from "../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../lib/pageData";
@@ -15,7 +16,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>BW Physical Lineage</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">BW Physical Lineage Explorer</div>
       <a href="/dashboard" className="back-btn">
@@ -45,7 +45,7 @@ export default function Page({ data, errorMessage }: PageProps) {
             <h3>Selected InfoObject: {infoobject}</h3>
           </>
         ) : null}
-        <table>
+        <DataTable>
           <thead>
             <tr>
               <th>InfoObject</th>
@@ -66,7 +66,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 ))
               : null}
           </tbody>
-        </table>
+        </DataTable>
       </div>
     </>
   );

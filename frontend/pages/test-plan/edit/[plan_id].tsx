@@ -1,3 +1,5 @@
+import DeleteLink from "../../../ui/DeleteLink";
+import DataTable from "../../../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../../../lib/pageData";
@@ -26,7 +28,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Test Plan Workbench</title>
-        <link rel="stylesheet" href="/static/css/edit.css" />
       </Head>
       <div className="container">
         <div className="page-header">
@@ -34,7 +35,7 @@ export default function Page({ data, errorMessage }: PageProps) {
         </div>
         <div className="section-card">
           <h2 className="section-title">Plan Summary</h2>
-          <table className="objectives-table summary-table">
+          <DataTable className="objectives-table summary-table">
             <tbody>
               <tr>
                 <td style={{ width: "250px" }}>
@@ -72,7 +73,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 </td>
               </tr>
             </tbody>
-          </table>
+          </DataTable>
         </div>
         <div className="section-card">
           <h2 className="section-title">Plan Details</h2>
@@ -169,7 +170,7 @@ export default function Page({ data, errorMessage }: PageProps) {
               </a>
             </div>
           </form>
-          <table className="objectives-table">
+          <DataTable className="objectives-table">
             <thead>
               <tr>
                 <th>Resource Name</th>
@@ -187,12 +188,12 @@ export default function Page({ data, errorMessage }: PageProps) {
                       </td>
                       <td>{resource?.[2]}</td>
                       <td style={{ textAlign: "center" }}>
-                        <a
+                        <DeleteLink
                           href={"/test-plan/resource/delete/" + resource?.[0]}
                           className="delete-btn"
                         >
                           Delete
-                        </a>
+                        </DeleteLink>
                       </td>
                     </tr>
                   </Fragment>
@@ -207,7 +208,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 </>
               )}
             </tbody>
-          </table>
+          </DataTable>
         </div>
         <div className="section-card">
           <h2 className="section-title">Target Systems</h2>
@@ -240,7 +241,7 @@ export default function Page({ data, errorMessage }: PageProps) {
               </button>
             </div>
           </form>
-          <table className="objectives-table">
+          <DataTable className="objectives-table">
             <thead>
               <tr>
                 <th>SDC Name</th>
@@ -258,12 +259,12 @@ export default function Page({ data, errorMessage }: PageProps) {
                       </td>
                       <td>{target?.[2]}</td>
                       <td style={{ textAlign: "center" }}>
-                        <a
+                        <DeleteLink
                           href={"/test-plan/target/delete/" + target?.[0]}
                           className="delete-btn"
                         >
                           Delete
-                        </a>
+                        </DeleteLink>
                       </td>
                     </tr>
                   </Fragment>
@@ -278,7 +279,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 </>
               )}
             </tbody>
-          </table>
+          </DataTable>
         </div>
         <div className="section-card">
           <h2 className="section-title">Assigned Test Cases</h2>
@@ -320,7 +321,7 @@ export default function Page({ data, errorMessage }: PageProps) {
               </button>
             </div>
           </form>
-          <table className="objectives-table">
+          <DataTable className="objectives-table">
             <thead>
               <tr>
                 <th style={{ width: "140px" }}>Test Case ID</th>
@@ -338,12 +339,12 @@ export default function Page({ data, errorMessage }: PageProps) {
                       </td>
                       <td>{tc?.[2]}</td>
                       <td style={{ textAlign: "center" }}>
-                        <a
+                        <DeleteLink
                           href={"/test-plan/test-case/delete/" + tc?.[0]}
                           className="delete-btn"
                         >
                           Delete
-                        </a>
+                        </DeleteLink>
                       </td>
                     </tr>
                   </Fragment>
@@ -358,7 +359,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 </>
               )}
             </tbody>
-          </table>
+          </DataTable>
         </div>
       </div>
     </>

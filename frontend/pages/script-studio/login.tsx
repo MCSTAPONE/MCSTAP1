@@ -5,7 +5,6 @@ export default function Page() {
     <>
       <Head>
         <title>Login Template</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">Login Template</div>
       <a href="/script-studio" className="back-btn">

@@ -15,7 +15,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Edit Repository Asset</title>
-        <link rel="stylesheet" href="/static/css/repository.css" />
       </Head>
       <div className="container">
         <h2>Edit Asset</h2>

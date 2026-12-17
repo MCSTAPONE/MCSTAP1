@@ -1,3 +1,4 @@
+import DataTable from "../ui/DataTable";
 import Head from "next/head";
 import { useState, useEffect } from "react";
 
@@ -104,7 +105,6 @@ export default function Page() {
     <>
       <Head>
         <title>System Data Containers | MC STAP</title>
-        <link rel="stylesheet" href="/static/css/sdc.css" />
       </Head>
       <header className="page-header">
         <div>
@@ -291,7 +291,7 @@ export default function Page() {
             </div>
           </div>
           <div className="table-responsive">
-            <table>
+            <DataTable searchable={false}>
               <thead>
                 <tr>
                   <th>ID</th>
@@ -400,7 +400,7 @@ export default function Page() {
                   })
                 )}
               </tbody>
-            </table>
+            </DataTable>
           </div>
         </section>
       </main>

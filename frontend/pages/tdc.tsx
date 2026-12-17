@@ -1,3 +1,4 @@
+import DataTable from "../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../lib/pageData";
@@ -15,7 +16,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Test Data Containers</title>
-        <link rel="stylesheet" href="/static/css/tdc.css" />
       </Head>
       <div className="header">
         <h1>Test Data Containers</h1>
@@ -29,7 +29,7 @@ export default function Page({ data, errorMessage }: PageProps) {
         </a>
         <br />
         <br />
-        <table>
+        <DataTable>
           <tbody>
             <tr>
               <th>ID</th>
@@ -54,7 +54,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 ))
               : null}
           </tbody>
-        </table>
+        </DataTable>
       </div>
     </>
   );

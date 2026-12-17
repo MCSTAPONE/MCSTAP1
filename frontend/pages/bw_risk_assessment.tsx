@@ -9,7 +9,6 @@ export default function RiskAssessment({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>BW Risk Assessment</title>
-        <link rel="stylesheet" href="/static/css/list.css" />
       </Head>
       <main className="container">
         <div className="header-row">

@@ -8,7 +8,6 @@ export default function Page({ errorMessage }: PageProps) {
     <>
       <Head>
         <title>Create New Flow</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">
         <h1>Create New Flow</h1>

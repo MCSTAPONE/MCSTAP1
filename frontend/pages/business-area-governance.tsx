@@ -1,3 +1,4 @@
+import DataTable from "../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../lib/pageData";
@@ -15,7 +16,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Business Area Governance</title>
-        <link rel="stylesheet" href="/static/css/list.css" />
       </Head>
       <div className="container">
         <div className="header-row">
@@ -26,7 +26,7 @@ export default function Page({ data, errorMessage }: PageProps) {
             </a>
           </div>
         </div>
-        <table>
+        <DataTable>
           <thead>
             <tr>
               <th>Business Area</th>
@@ -51,7 +51,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 ))
               : null}
           </tbody>
-        </table>
+        </DataTable>
       </div>
     </>
   );

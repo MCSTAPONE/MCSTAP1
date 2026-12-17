@@ -15,7 +15,6 @@ export default function Page() {
     <>
       <Head>
         <title>Coverage Dashboard</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">Coverage Dashboard</div>
       <a href="/dashboard" className="back-btn">

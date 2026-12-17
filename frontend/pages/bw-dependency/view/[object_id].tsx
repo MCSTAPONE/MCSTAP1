@@ -1,3 +1,4 @@
+import DataTable from "../../../ui/DataTable";
 import Head from "next/head";
 
 import { pageData, type PageProps } from "../../../lib/pageData";
@@ -15,7 +16,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>BW Object Details</title>
-        <link rel="stylesheet" href="/static/css/list.css" />
       </Head>
       <div className="container">
         <div className="header-row">
@@ -24,7 +24,7 @@ export default function Page({ data, errorMessage }: PageProps) {
             Back
           </a>
         </div>
-        <table className="detail-table">
+        <DataTable searchable={false} className="detail-table">
           <tbody>
             <tr>
               <th>ID</th>
@@ -63,7 +63,7 @@ export default function Page({ data, errorMessage }: PageProps) {
               <td>{item?.created_at}</td>
             </tr>
           </tbody>
-        </table>
+        </DataTable>
       </div>
     </>
   );

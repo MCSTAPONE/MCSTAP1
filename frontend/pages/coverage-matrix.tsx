@@ -1,3 +1,4 @@
+import DataTable from "../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../lib/pageData";
@@ -21,7 +22,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Coverage Matrix</title>
-        <link rel="stylesheet" href="/static/css/list.css" />
       </Head>
       <div className="container">
         <div className="header-row">
@@ -76,7 +76,7 @@ export default function Page({ data, errorMessage }: PageProps) {
         </div>
         <div className="section-card">
           <h2 className="section-title">Coverage By Plan</h2>
-          <table className="objectives-table">
+          <DataTable className="objectives-table">
             <thead>
               <tr>
                 <th style={{ width: "100px" }}>Plan ID</th>
@@ -142,11 +142,11 @@ export default function Page({ data, errorMessage }: PageProps) {
                 </>
               )}
             </tbody>
-          </table>
+          </DataTable>
         </div>
         <div className="section-card">
           <h2 className="section-title">Coverage By Strategy</h2>
-          <table className="objectives-table">
+          <DataTable className="objectives-table">
             <thead>
               <tr>
                 <th style={{ width: "110px" }}>Strategy ID</th>
@@ -219,12 +219,12 @@ export default function Page({ data, errorMessage }: PageProps) {
                 </>
               )}
             </tbody>
-          </table>
+          </DataTable>
         </div>
         <br />
         <div className="section-card">
           <h3>Risk Governance Matrix</h3>
-          <table>
+          <DataTable>
             <thead>
               <tr>
                 <th>Strategy</th>
@@ -251,7 +251,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                   ))
                 : null}
             </tbody>
-          </table>
+          </DataTable>
         </div>
         <h2 id="readiness-title" className="section-title">
           Release Readiness Assessment

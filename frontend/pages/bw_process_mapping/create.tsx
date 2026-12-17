@@ -15,7 +15,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Create Process Mapping</title>
-        <link rel="stylesheet" href="/static/css/create.css" />
       </Head>
       <div className="form-container">
         <div className="form-header">

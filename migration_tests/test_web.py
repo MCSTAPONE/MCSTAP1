@@ -14,6 +14,28 @@ from fastapi.testclient import TestClient
 from api import main, execution_detail, execution_history, reports
 
 
+def credentials():
+    return {"username": "admin", "password": os.getenv("MCSTAP_ADMIN_PASSWORD") or "admin"}
+
+
+def test_login_logout():
+    client = TestClient(main.app, follow_redirects=False)
+    assert client.get("/api/v1/dashboard").status_code == 401
+    assert client.post("/pm/run").status_code == 401
+    assert client.get("/dashboard", headers={"accept": "text/html"}).headers["location"] == "/login"
+    assert client.get("/login").status_code == 200
+    wrong = client.post("/auth/login", data={"username":"admin", "password":"wrong"})
+    assert wrong.headers["location"] == "/login?error=1"
+    assert client.get("/auth/session").status_code == 401
+    result = client.post("/auth/login", data=credentials())
+    assert result.headers["location"] == "/dashboard"
+    assert "httponly" in result.headers["set-cookie"].lower()
+    token = client.cookies["mcstap_session"]
+    assert client.get("/auth/session").json()["username"] == "admin"
+    client.post("/auth/logout")
+    assert client.get("/auth/session", headers={"cookie":"mcstap_session="+token}).status_code == 401
+
+
 def history_db():
     db = sqlite3.connect(":memory:")
     db.create_function("to_regclass", 1, lambda name: name)
@@ -38,7 +60,9 @@ def backend(monkeypatch):
          10, "QA", "Test", "SYS", "001", "EN", "SAP")
     ]
     monkeypatch.setattr(reports, "get_connection", lambda: db)
-    return TestClient(main.app)
+    client = TestClient(main.app)
+    assert client.post("/auth/login", data=credentials(), follow_redirects=False).status_code == 303
+    return client
 
 
 def test_compatibility(backend):
@@ -76,11 +100,14 @@ def test_production_frontend(backend):
             for _ in range(100):
                 assert process.poll() is None
                 try:
-                    if server.started and client.get("/reports").status_code == 200:
+                    if server.started and client.get("/login").status_code == 200:
                         break
                 except httpx.ConnectError:
                     pass
                 time.sleep(.15)
+            assert client.get("/dashboard").headers["location"].endswith("/login")
+            assert client.get("/api/v1/dashboard").status_code == 401
+            assert client.post("/auth/login", data=credentials()).status_code == 303
             assert client.get("/health").json() == {"framework": "OK"}
             for path, content in [
                 ("/dashboard", "/executions/42"), ("/executions", "TC3"),

@@ -5,9 +5,9 @@ export default function Page() {
     <>
       <Head>
         <title>Risk Assessment Dashboard</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">Risk Assessment Dashboard</div>
+      <p className="page-subtitle">Sample risk data</p>
       <a href="/dashboard" className="back-btn">
         ← Dashboard
       </a>

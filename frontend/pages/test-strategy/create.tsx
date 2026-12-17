@@ -8,7 +8,6 @@ export default function Page({ errorMessage }: PageProps) {
     <>
       <Head>
         <title>Create Test Strategy</title>
-        <link rel="stylesheet" href="/static/css/create.css" />
       </Head>
       <div className="container">
         <h2>Create Test Strategy</h2>

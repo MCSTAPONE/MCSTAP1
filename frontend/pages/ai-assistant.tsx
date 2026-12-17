@@ -16,23 +16,13 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>AI Assistant</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">AI Assistant</div>
       <a href="/dashboard" className="back-btn">
         ← Dashboard
       </a>
-      <div style={{ display: "flex", gap: "20px", padding: "20px" }}>
-        <div
-          style={{
-            width: "280px",
-            background: "white",
-            border: "1px solid #ddd",
-            padding: "15px",
-            borderRadius: "8px",
-            height: "fit-content",
-          }}
-        >
+      <div className="assistant-grid">
+        <div className="card">
           <h3>🕒 Recent Commands</h3>
           {history?.length ? (
             <>

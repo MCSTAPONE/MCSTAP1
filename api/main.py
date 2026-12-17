@@ -11,6 +11,9 @@ from fastapi.responses import RedirectResponse
 from fastapi import Form
 from fastapi.responses import RedirectResponse
 
+from fastapi.responses import JSONResponse
+from database.local_postgres import LocalDatabaseOffline
+from api.auth import install_auth
 from api.database import get_connection
 from api.execution_source import execution_source
 from api.routes.sap import router as sap_router
@@ -54,6 +57,18 @@ from api.bw_repository_explorer import (router as bw_repository_explorer_router)
 app = FastAPI(
     title="SAP Automation Platform"
 )
+
+install_auth(app)
+
+
+@app.exception_handler(LocalDatabaseOffline)
+async def local_database_offline(request: Request, exc: LocalDatabaseOffline):
+    return JSONResponse(
+        {"detail": "Local PostgreSQL is unavailable."},
+        status_code=503,
+        headers={"Retry-After": "1"},
+    )
+
 
 app.include_router(sap_router)
 app.include_router(pm_router)

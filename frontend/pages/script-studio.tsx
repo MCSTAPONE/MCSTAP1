@@ -5,7 +5,6 @@ export default function Page() {
     <>
       <Head>
         <title>Script Studio</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">Script Studio</div>
       <a href="/dashboard" className="back-btn">

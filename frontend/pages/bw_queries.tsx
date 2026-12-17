@@ -1,3 +1,4 @@
+import DataTable from "../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../lib/pageData";
@@ -15,7 +16,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>BW Queries</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">BW Queries</div>
       <a href="/dashboard" className="back-btn">
@@ -25,7 +25,7 @@ export default function Page({ data, errorMessage }: PageProps) {
         <h2>Physical BW Queries</h2>
         <p>Source: B4D BW/4HANA</p>
         <p>Total Records: {rows?.length}</p>
-        <table>
+        <DataTable>
           <thead>
             <tr>
               <th>ID</th>
@@ -54,7 +54,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 ))
               : null}
           </tbody>
-        </table>
+        </DataTable>
       </div>
     </>
   );

@@ -1,3 +1,4 @@
+import DataTable from "../../ui/DataTable";
 import { generateScript } from "../../lib/generateScript";
 import Head from "next/head";
 import { Fragment, useState } from "react";
@@ -146,8 +147,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>SAP Automation Studio - Script Builder</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
-        <link rel="stylesheet" href="/static/css/script_builder.css" />
       </Head>
       <div className="header">
         <h1>⚙ SAP Automation Studio</h1>
@@ -261,7 +260,7 @@ export default function Page({ data, errorMessage }: PageProps) {
             <div className="card">
               <div className="card-title">Parsed Actions Preview</div>
               <div className="table-container">
-                <table>
+                <DataTable searchable={false}>
                   <thead>
                     <tr>
                       <th>Seq</th>
@@ -295,7 +294,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                       </tr>
                     )}
                   </tbody>
-                </table>
+                </DataTable>
               </div>
             </div>
           </div>

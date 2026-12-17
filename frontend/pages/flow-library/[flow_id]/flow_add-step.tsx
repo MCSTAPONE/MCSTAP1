@@ -17,7 +17,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Add Business Step</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">
         <h1>Add Business Step</h1>

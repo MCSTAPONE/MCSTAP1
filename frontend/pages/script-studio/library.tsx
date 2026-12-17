@@ -1,3 +1,4 @@
+import DataTable from "../../ui/DataTable";
 import Head from "next/head";
 import { Fragment } from "react";
 import { pageData, type PageProps } from "../../lib/pageData";
@@ -15,7 +16,6 @@ export default function Page({ data, errorMessage }: PageProps) {
     <>
       <Head>
         <title>Script Library</title>
-        <link rel="stylesheet" href="/static/css/pm.css" />
       </Head>
       <div className="header">Script Library</div>
       <a href="/script-studio" className="back-btn">
@@ -28,7 +28,7 @@ export default function Page({ data, errorMessage }: PageProps) {
       </div>
       <div className="table-container">
         <h2>Available Scripts</h2>
-        <table className="test-table">
+        <DataTable className="test-table">
           <thead>
             <tr>
               <th>Script ID</th>
@@ -60,7 +60,7 @@ export default function Page({ data, errorMessage }: PageProps) {
                 ))
               : null}
           </tbody>
-        </table>
+        </DataTable>
       </div>
     </>
   );
